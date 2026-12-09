@@ -1,0 +1,482 @@
+
+===== SLIDE 1 =====
+[封面右栏] AUTO_SHAPE (1) pos=(7.79,0.00) size=(5.54x7.50)
+   fill=rgb:F1F8F5 line=typeBACKGROUND (5) lw=-
+[封面分界] AUTO_SHAPE (1) pos=(7.79,0.00) size=(0.03x7.50)
+   fill=rgb:B8CECA line=typeBACKGROUND (5) lw=-
+[课程对象] AUTO_SHAPE (1) pos=(0.65,1.17) size=(7.02x0.50)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '大一至大三  /  两次实训课' font=Noto Sans CJK SC size=16.0 bold=True color=?
+[Title] AUTO_SHAPE (1) pos=(0.59,1.96) size=(7.08x1.92)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '从 Agent 架构' font=Noto Sans CJK SC size=45.0 bold=True color=?
+   p(align=LEFT (1), space=-) '到知识图谱' font=Noto Sans CJK SC size=45.0 bold=True color=?
+[Subtitle] AUTO_SHAPE (1) pos=(0.62,4.16) size=(6.91x0.65)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '家电售后智能体开发实训' font=Noto Sans CJK SC size=24.0 bold=False color=?
+[案例名] AUTO_SHAPE (1) pos=(8.33,1.62) size=(4.32x0.51)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '松棠家电课堂工单' font=Noto Sans CJK SC size=18.0 bold=True color=?
+[案例引语] AUTO_SHAPE (1) pos=(8.32,2.28) size=(4.58x2.45)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '“我在远桥商城买的' font=Noto Sans CJK SC size=25.0 bold=True color=?
+   p(align=LEFT (1), space=-) 'CX-20 循环扇坏了。' font=Noto Sans CJK SC size=25.0 bold=True color=?
+   p(align=LEFT (1), space=-) '门店同款保 18 个月，' font=Noto Sans CJK SC size=25.0 bold=True color=?
+   p(align=LEFT (1), space=-) '我这台也一样吗？”' font=Noto Sans CJK SC size=25.0 bold=True color=?
+[数据说明] AUTO_SHAPE (1) pos=(8.35,5.46) size=(4.36x0.62)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '本课订单、品牌与条款均为模拟资料' font=Noto Sans CJK SC size=14.0 bold=False color=?
+
+===== SLIDE 2 =====
+[课程单元] AUTO_SHAPE (1) pos=(0.59,0.26) size=(11.15x0.26)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '第一次课　Agent 架构与工具调用' font=Noto Sans CJK SC size=12.0 bold=True color=?
+[Title] AUTO_SHAPE (1) pos=(0.57,0.57) size=(12.29x0.73)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '两次课完成同一张售后工单' font=Noto Sans CJK SC size=29.0 bold=True color=?
+[Subtitle] AUTO_SHAPE (1) pos=(0.59,1.32) size=(12.19x0.47)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '松棠家电售后工作台  /  固定受理日 2026-12-04' font=Noto Sans CJK SC size=17.0 bold=False color=?
+[课次] AUTO_SHAPE (1) pos=(0.60,2.24) size=(1.67x0.89)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '01' font=Noto Sans CJK SC size=43.0 bold=True color=?
+[分隔线] AUTO_SHAPE (1) pos=(0.60,3.23) size=(5.62x0.02)
+   fill=rgb:B8CECA line=typeBACKGROUND (5) lw=-
+[Panel heading 0] AUTO_SHAPE (1) pos=(0.60,3.45) size=(5.52x0.71)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '让 Agent 查证据' font=Noto Sans CJK SC size=22.0 bold=True color=?
+[说明 0] AUTO_SHAPE (1) pos=(0.60,4.39) size=(5.38x1.09)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '对比系统架构，观察 ReAct 循环，接入订单与条款查询。' font=Noto Sans CJK SC size=19.0 bold=False color=?
+[课次] AUTO_SHAPE (1) pos=(6.80,2.24) size=(1.67x0.89)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '02' font=Noto Sans CJK SC size=43.0 bold=True color=?
+[分隔线] AUTO_SHAPE (1) pos=(6.80,3.23) size=(5.62x0.02)
+   fill=rgb:B8CECA line=typeBACKGROUND (5) lw=-
+[Panel heading 1] AUTO_SHAPE (1) pos=(6.80,3.45) size=(5.52x0.71)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '让 Agent 选对条款' font=Noto Sans CJK SC size=22.0 bold=True color=?
+[说明 1] AUTO_SHAPE (1) pos=(6.80,4.39) size=(5.38x1.09)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '比较四种知识处理方法，构建小图谱，用同一组工单验证。' font=Noto Sans CJK SC size=19.0 bold=False color=?
+[页码] AUTO_SHAPE (1) pos=(12.40,6.89) size=(0.41x0.38)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=RIGHT (3), space=-) '02' font=Noto Sans CJK SC size=12.0 bold=False color=?
+[要点色条] AUTO_SHAPE (1) pos=(0.58,6.73) size=(0.04x0.49)
+   fill=rgb:007B73 line=typeBACKGROUND (5) lw=-
+[课堂提示] AUTO_SHAPE (1) pos=(0.75,6.70) size=(11.40x0.65)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '最终演示时，换一张订单，让同学复查你引用的条款。' font=Noto Sans CJK SC size=15.0 bold=True color=?
+
+===== SLIDE 3 =====
+[课程单元] AUTO_SHAPE (1) pos=(0.59,0.26) size=(11.15x0.26)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '第一次课　Agent 架构与工具调用' font=Noto Sans CJK SC size=12.0 bold=True color=?
+[Title] AUTO_SHAPE (1) pos=(0.57,0.57) size=(12.29x0.73)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '单智能体与四种多智能体架构' font=Noto Sans CJK SC size=29.0 bold=True color=?
+[Subtitle] AUTO_SHAPE (1) pos=(0.59,1.28) size=(12.19x0.60)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '场景　订单与条款分属两个岗位，客户需要一个统一答复。' font=Noto Sans CJK SC size=16.0 bold=False color=?
+   p(align=LEFT (1), space=-) '问题　谁分派查询、谁交换证据、谁汇总回复？' font=Noto Sans CJK SC size=16.0 bold=False color=?
+[] PICTURE (13) pos=(0.67,1.92) size=(7.52x4.64)
+[要点标题 1] AUTO_SHAPE (1) pos=(8.70,2.07) size=(3.92x0.35)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '单智能体与独立型' font=Noto Sans CJK SC size=16.5 bold=True color=?
+[要点 1] AUTO_SHAPE (1) pos=(8.70,2.43) size=(3.92x0.95)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '一个助手接完整工单，或多个助手分别接不同工单。' font=Noto Sans CJK SC size=16.5 bold=False color=?
+[分隔线] AUTO_SHAPE (1) pos=(8.70,3.36) size=(3.92x0.02)
+   fill=rgb:D8E6E1 line=typeBACKGROUND (5) lw=-
+[要点标题 2] AUTO_SHAPE (1) pos=(8.70,3.44) size=(3.92x0.35)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '中心化与去中心化' font=Noto Sans CJK SC size=16.5 bold=True color=?
+[要点 2] AUTO_SHAPE (1) pos=(8.70,3.80) size=(3.92x0.95)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '主管统一分工与汇总，或由订单助手和条款助手直接交流。' font=Noto Sans CJK SC size=16.5 bold=False color=?
+[分隔线] AUTO_SHAPE (1) pos=(8.70,4.73) size=(3.92x0.02)
+   fill=rgb:D8E6E1 line=typeBACKGROUND (5) lw=-
+[要点标题 3] AUTO_SHAPE (1) pos=(8.70,4.82) size=(3.92x0.35)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '混合型' font=Noto Sans CJK SC size=16.5 bold=True color=?
+[要点 3] AUTO_SHAPE (1) pos=(8.70,5.17) size=(3.92x0.95)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '各组内部有负责人，跨组时再交换证据。' font=Noto Sans CJK SC size=16.5 bold=False color=?
+[页码] AUTO_SHAPE (1) pos=(12.40,6.89) size=(0.41x0.38)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=RIGHT (3), space=-) '03' font=Noto Sans CJK SC size=12.0 bold=False color=?
+[要点色条] AUTO_SHAPE (1) pos=(0.58,6.73) size=(0.04x0.49)
+   fill=rgb:007B73 line=typeBACKGROUND (5) lw=-
+[课堂提示] AUTO_SHAPE (1) pos=(0.75,6.70) size=(11.40x0.65)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '小结　一个助手可串起完整工单。多人协作时先画清交接线。' font=Noto Sans CJK SC size=15.0 bold=True color=?
+
+===== SLIDE 5 =====
+[课程单元] AUTO_SHAPE (1) pos=(0.59,0.26) size=(11.15x0.26)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '第一次课　Agent 架构与工具调用' font=Noto Sans CJK SC size=12.0 bold=True color=?
+[Title] AUTO_SHAPE (1) pos=(0.57,0.57) size=(12.29x0.73)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '一次工具调用，模型和运行框架各做什么？' font=Noto Sans CJK SC size=29.0 bold=True color=?
+[Subtitle] AUTO_SHAPE (1) pos=(0.59,1.28) size=(12.19x0.60)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '场景　客户给出 SH-1030，客服需要查到购买日期和渠道。' font=Noto Sans CJK SC size=16.0 bold=False color=?
+   p(align=LEFT (1), space=-) '问题　模型、运行框架、订单工具各负责什么？' font=Noto Sans CJK SC size=16.0 bold=False color=?
+[] PICTURE (13) pos=(0.95,1.92) size=(6.58x4.64)
+[要点标题 1] AUTO_SHAPE (1) pos=(8.32,2.07) size=(4.29x0.35)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '模型选择动作' font=Noto Sans CJK SC size=16.5 bold=True color=?
+[要点 1] AUTO_SHAPE (1) pos=(8.32,2.43) size=(4.29x0.95)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '产生查单请求，并给出订单号。' font=Noto Sans CJK SC size=16.5 bold=False color=?
+[分隔线] AUTO_SHAPE (1) pos=(8.32,3.36) size=(4.29x0.02)
+   fill=rgb:D8E6E1 line=typeBACKGROUND (5) lw=-
+[要点标题 2] AUTO_SHAPE (1) pos=(8.32,3.44) size=(4.29x0.35)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '运行框架执行' font=Noto Sans CJK SC size=16.5 bold=True color=?
+[要点 2] AUTO_SHAPE (1) pos=(8.32,3.80) size=(4.29x0.95)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '检查工具名、参数和权限，再发起调用。' font=Noto Sans CJK SC size=16.5 bold=False color=?
+[分隔线] AUTO_SHAPE (1) pos=(8.32,4.73) size=(4.29x0.02)
+   fill=rgb:D8E6E1 line=typeBACKGROUND (5) lw=-
+[要点标题 3] AUTO_SHAPE (1) pos=(8.32,4.82) size=(4.29x0.35)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '订单系统返回事实' font=Noto Sans CJK SC size=16.5 bold=True color=?
+[要点 3] AUTO_SHAPE (1) pos=(8.32,5.17) size=(4.29x0.95)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '订单返回购买日和渠道，运行框架保存结果。' font=Noto Sans CJK SC size=16.5 bold=False color=?
+[页码] AUTO_SHAPE (1) pos=(12.40,6.89) size=(0.41x0.38)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=RIGHT (3), space=-) '05' font=Noto Sans CJK SC size=12.0 bold=False color=?
+[要点色条] AUTO_SHAPE (1) pos=(0.58,6.73) size=(0.04x0.49)
+   fill=rgb:007B73 line=typeBACKGROUND (5) lw=-
+[课堂提示] AUTO_SHAPE (1) pos=(0.75,6.70) size=(11.40x0.65)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '小结　模型选动作，运行框架执行，工具返回可复查的事实。' font=Noto Sans CJK SC size=15.0 bold=True color=?
+
+===== SLIDE 13 =====
+[课程单元] AUTO_SHAPE (1) pos=(0.59,0.26) size=(11.15x0.26)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '第一次课　Agent 架构与工具调用' font=Noto Sans CJK SC size=12.0 bold=True color=?
+[Title] AUTO_SHAPE (1) pos=(0.57,0.57) size=(12.29x0.73)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '实操一　接入两个只读工具' font=Noto Sans CJK SC size=29.0 bold=True color=?
+[Subtitle] AUTO_SHAPE (1) pos=(0.59,1.28) size=(12.19x0.60)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '场景　客服收到一句报修，需要查订单并找出适用条款。' font=Noto Sans CJK SC size=16.0 bold=False color=?
+   p(align=LEFT (1), space=-) '问题　接哪两个工具，如何确认回复用到了查询结果？' font=Noto Sans CJK SC size=16.0 bold=False color=?
+[] TABLE (19) pos=(0.59,2.36) size=(12.12x3.38)
+   TABLE rows=4 cols=3 colwidths=[2.6, 4.68, 4.84]
+     row0 h=0.84
+       c0 fill=rgb:143B35 text='接入项'
+       c1 fill=rgb:143B35 text='交给它什么'
+       c2 fill=rgb:143B35 text='成功时看见什么'
+     row1 h=0.84
+       c0 fill=rgb:F3F9F6 text='get_order'
+       c1 fill=rgb:F3F9F6 text='订单号，例如 SH-1030'
+       c2 fill=rgb:F3F9F6 text='型号、渠道、购买日、订单状态'
+     row2 h=0.84
+       c0 fill=rgb:FFFFFF text='lookup_policy'
+       c1 fill=rgb:FFFFFF text='已在本次会话核实的订单号'
+       c2 fill=rgb:FFFFFF text='候选条款编号及适用条件原文'
+     row3 h=0.84
+       c0 fill=rgb:F3F9F6 text='初审回复'
+       c1 fill=rgb:F3F9F6 text='工具返回内容与受理日期'
+       c2 fill=rgb:F3F9F6 text='订单、依据、期限判断和下一步'
+[页码] AUTO_SHAPE (1) pos=(12.40,6.89) size=(0.41x0.38)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=RIGHT (3), space=-) '13' font=Noto Sans CJK SC size=12.0 bold=False color=?
+[要点色条] AUTO_SHAPE (1) pos=(0.58,6.73) size=(0.04x0.49)
+   fill=rgb:007B73 line=typeBACKGROUND (5) lw=-
+[课堂提示] AUTO_SHAPE (1) pos=(0.75,6.70) size=(11.40x0.65)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '小结　先跑通两项只读查询。浏览器工作台可直接演示，Python 实现见附录。' font=Noto Sans CJK SC size=15.0 bold=True color=?
+
+===== SLIDE 14 =====
+[课程单元] AUTO_SHAPE (1) pos=(0.59,0.25) size=(12.12x0.30)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '第一次课　工作台实操' font=Noto Sans CJK SC size=12.0 bold=True color=?
+[Title] AUTO_SHAPE (1) pos=(0.57,0.56) size=(12.19x0.74)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '实操截图 1　单独检查两项只读工具' font=Noto Sans CJK SC size=29.0 bold=True color=?
+[Subtitle] AUTO_SHAPE (1) pos=(0.59,1.29) size=(12.19x0.58)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '场景　第一次接旧系统，先确认工具真的返回了需要的业务字段。' font=Noto Sans CJK SC size=15.5 bold=False color=?
+[运行截图框] AUTO_SHAPE (1) pos=(0.56,1.98) size=(8.44x4.55)
+   fill=rgb:F1F8F5 line=rgb:B8CECA lw=0.9
+[] PICTURE (13) pos=(1.16,1.99) size=(7.25x4.53)
+[Panel heading 0] AUTO_SHAPE (1) pos=(9.31,2.22) size=(3.42x0.38)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '先做什么' font=Noto Sans CJK SC size=17.0 bold=True color=?
+[操作提示 0] AUTO_SHAPE (1) pos=(9.31,2.62) size=(3.35x0.85)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '打开“接入工具”，输入 SH-1030，点击“执行查询”。' font=Noto Sans CJK SC size=15.5 bold=False color=?
+[分隔线 0] AUTO_SHAPE (1) pos=(9.31,3.45) size=(3.39x0.02)
+   fill=rgb:B8CECA line=typeBACKGROUND (5) lw=-
+[Panel heading 1] AUTO_SHAPE (1) pos=(9.31,3.55) size=(3.42x0.38)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '从哪核对' font=Noto Sans CJK SC size=17.0 bold=True color=?
+[操作提示 1] AUTO_SHAPE (1) pos=(9.31,3.96) size=(3.35x0.85)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '看 get_order 返回的型号、渠道和购买日期。' font=Noto Sans CJK SC size=15.5 bold=False color=?
+[分隔线 1] AUTO_SHAPE (1) pos=(9.31,4.78) size=(3.39x0.02)
+   fill=rgb:B8CECA line=typeBACKGROUND (5) lw=-
+[Panel heading 2] AUTO_SHAPE (1) pos=(9.31,4.89) size=(3.42x0.38)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '停下来问' font=Noto Sans CJK SC size=17.0 bold=True color=?
+[操作提示 2] AUTO_SHAPE (1) pos=(9.31,5.29) size=(3.35x0.85)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '为什么 lookup_policy 能命中不止一份原文？' font=Noto Sans CJK SC size=15.5 bold=False color=?
+[要点色条] AUTO_SHAPE (1) pos=(0.58,6.73) size=(0.04x0.49)
+   fill=rgb:007B73 line=typeBACKGROUND (5) lw=-
+[课堂提示] AUTO_SHAPE (1) pos=(0.75,6.70) size=(11.40x0.65)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '小结　先核对入参和返回值，再让 Agent 调用。' font=Noto Sans CJK SC size=15.0 bold=True color=?
+[页码] AUTO_SHAPE (1) pos=(12.40,6.89) size=(0.41x0.38)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=RIGHT (3), space=-) '14' font=Noto Sans CJK SC size=12.0 bold=False color=?
+
+===== SLIDE 18 =====
+[课程单元] AUTO_SHAPE (1) pos=(0.59,0.25) size=(12.12x0.30)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '第一次课　课堂复盘' font=Noto Sans CJK SC size=12.0 bold=True color=?
+[Title] AUTO_SHAPE (1) pos=(0.57,0.56) size=(12.19x0.74)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '第一课小结　一个 Agent 怎样处理工单？' font=Noto Sans CJK SC size=29.0 bold=True color=?
+[Subtitle] AUTO_SHAPE (1) pos=(0.59,1.29) size=(12.19x0.58)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '回看 SH-1030，从客户的一句话走到一份能交接的初审。' font=Noto Sans CJK SC size=15.5 bold=False color=?
+[要点底 0] AUTO_SHAPE (1) pos=(0.59,2.05) size=(12.15x0.85)
+   fill=rgb:F2F8F5 line=typeBACKGROUND (5) lw=-
+[复盘要点 0] AUTO_SHAPE (1) pos=(0.82,2.08) size=(3.15x0.77)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '怎么分工' font=Noto Sans CJK SC size=18.0 bold=True color=?
+[归纳内容 0] AUTO_SHAPE (1) pos=(4.01,2.08) size=(8.44x0.77)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '单 Agent 串起查单和查条款，多 Agent 方案先定分派与汇总人。' font=Noto Sans CJK SC size=17.0 bold=False color=?
+[要点底 1] AUTO_SHAPE (1) pos=(0.59,3.06) size=(12.15x0.85)
+   fill=rgb:FCFAF4 line=typeBACKGROUND (5) lw=-
+[复盘要点 1] AUTO_SHAPE (1) pos=(0.82,3.09) size=(3.15x0.77)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '怎么执行' font=Noto Sans CJK SC size=18.0 bold=True color=?
+[归纳内容 1] AUTO_SHAPE (1) pos=(4.01,3.09) size=(8.44x0.77)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '模型发起工具请求，Runtime 执行，ReAct 根据返回结果选下一步。' font=Noto Sans CJK SC size=17.0 bold=False color=?
+[要点底 2] AUTO_SHAPE (1) pos=(0.59,4.07) size=(12.15x0.85)
+   fill=rgb:F2F8F5 line=typeBACKGROUND (5) lw=-
+[复盘要点 2] AUTO_SHAPE (1) pos=(0.82,4.10) size=(3.15x0.77)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '何时停下' font=Noto Sans CJK SC size=18.0 bold=True color=?
+[归纳内容 2] AUTO_SHAPE (1) pos=(4.01,4.10) size=(8.44x0.77)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) 'Harness 校验参数与权限，超时或凭证冲突要有明确出口。' font=Noto Sans CJK SC size=17.0 bold=False color=?
+[要点底 3] AUTO_SHAPE (1) pos=(0.59,5.08) size=(12.15x0.85)
+   fill=rgb:FCFAF4 line=typeBACKGROUND (5) lw=-
+[复盘要点 3] AUTO_SHAPE (1) pos=(0.82,5.11) size=(3.15x0.77)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '如何确认' font=Noto Sans CJK SC size=18.0 bold=True color=?
+[归纳内容 3] AUTO_SHAPE (1) pos=(4.01,5.11) size=(8.44x0.77)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '用完整、缺凭证、凭证冲突工单核查日志与处理结果。' font=Noto Sans CJK SC size=17.0 bold=False color=?
+[要点色条] AUTO_SHAPE (1) pos=(0.58,6.73) size=(0.04x0.49)
+   fill=rgb:007B73 line=typeBACKGROUND (5) lw=-
+[课堂提示] AUTO_SHAPE (1) pos=(0.75,6.70) size=(11.40x0.65)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '离堂追问　如果查到的是直营门店订单，为什么要重新核对条款？' font=Noto Sans CJK SC size=15.0 bold=True color=?
+[页码] AUTO_SHAPE (1) pos=(12.40,6.89) size=(0.41x0.38)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=RIGHT (3), space=-) '18' font=Noto Sans CJK SC size=12.0 bold=False color=?
+
+===== SLIDE 28 =====
+[] LINE (9) pos=(7.31,3.51) size=(2.28x0.73)
+[] LINE (9) pos=(7.31,2.73) size=(2.28x0.77)
+[] LINE (9) pos=(2.95,3.51) size=(2.12x0.73)
+[] LINE (9) pos=(2.95,2.73) size=(2.12x0.77)
+[课程单元] AUTO_SHAPE (1) pos=(0.59,0.26) size=(11.15x0.26)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '第二次课　知识图谱与规则核验' font=Noto Sans CJK SC size=12.0 bold=True color=?
+[Title] AUTO_SHAPE (1) pos=(0.57,0.57) size=(12.29x0.73)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '建图实操　画出 SH-1030 的证据关系' font=Noto Sans CJK SC size=29.0 bold=True color=?
+[Subtitle] AUTO_SHAPE (1) pos=(0.59,1.28) size=(12.19x0.60)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '场景　售后条款写在文档里，程序需要按条件筛选。' font=Noto Sans CJK SC size=16.0 bold=False color=?
+   p(align=LEFT (1), space=-) '问题　怎样把适用型号、渠道和日期录成可查的关系？' font=Noto Sans CJK SC size=16.0 bold=False color=?
+[订单节点] AUTO_SHAPE (1) pos=(0.71,3.11) size=(2.24x0.78)
+   fill=rgb:E1F5F1 line=rgb:007B73 lw=1.05
+   p(align=CENTER (2), space=-) '订单 SH-1030' font=Noto Sans CJK SC size=16.0 bold=True color=?
+[型号节点] AUTO_SHAPE (1) pos=(5.07,2.34) size=(2.24x0.78)
+   fill=rgb:FDF1CA line=rgb:007B73 lw=1.05
+   p(align=CENTER (2), space=-) '型号 CX-20' font=Noto Sans CJK SC size=16.0 bold=True color=?
+[渠道节点] AUTO_SHAPE (1) pos=(5.07,3.84) size=(2.24x0.78)
+   fill=rgb:FDF1CA line=rgb:007B73 lw=1.05
+   p(align=CENTER (2), space=-) '渠道 远桥商城' font=Noto Sans CJK SC size=16.0 bold=True color=?
+[条款节点] AUTO_SHAPE (1) pos=(9.59,3.11) size=(2.97x0.78)
+   fill=rgb:E1F5F1 line=rgb:007B73 lw=1.05
+   p(align=CENTER (2), space=-) 'P03 渠道约定' font=Noto Sans CJK SC size=16.0 bold=True color=?
+[关系标签 买入型号] AUTO_SHAPE (1) pos=(3.39,2.34) size=(1.15x0.32)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=CENTER (2), space=-) '所购型号' font=Noto Sans CJK SC size=13.5 bold=True color=?
+[关系标签 购买渠道] AUTO_SHAPE (1) pos=(3.39,4.28) size=(1.09x0.28)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=CENTER (2), space=-) '购自' font=Noto Sans CJK SC size=13.5 bold=True color=?
+[关系标签 型号对应条款] AUTO_SHAPE (1) pos=(7.64,2.34) size=(1.62x0.32)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=CENTER (2), space=-) '该型号的条款' font=Noto Sans CJK SC size=13.5 bold=True color=?
+[关系标签 渠道对应条款] AUTO_SHAPE (1) pos=(7.62,4.28) size=(1.67x0.29)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=CENTER (2), space=-) '该渠道的条款' font=Noto Sans CJK SC size=13.5 bold=True color=?
+[订单属性] AUTO_SHAPE (1) pos=(0.67,3.97) size=(2.50x0.44)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=CENTER (2), space=-) '购买日  2025-10-30' font=Noto Sans CJK SC size=14.5 bold=False color=?
+[条款属性] AUTO_SHAPE (1) pos=(9.64,3.97) size=(2.90x0.66)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=CENTER (2), space=-) '自 2025-07-01 起适用' font=Noto Sans CJK SC size=14.5 bold=False color=?
+   p(align=CENTER (2), space=-) '期限 12 个月' font=Noto Sans CJK SC size=14.5 bold=False color=?
+[图谱原文证据] AUTO_SHAPE (1) pos=(1.16,5.26) size=(11.02x0.83)
+   fill=rgb:FCFAF4 line=typeBACKGROUND (5) lw=-
+[原文依据] AUTO_SHAPE (1) pos=(1.44,5.34) size=(10.42x0.68)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=CENTER (2), space=-) 'P03 原文要点    CX-20 · 远桥商城 · 2025-07-01 起购买（含当日）· 12 个月' font=Noto Sans CJK SC size=16.0 bold=True color=?
+[页码] AUTO_SHAPE (1) pos=(12.40,6.89) size=(0.41x0.38)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=RIGHT (3), space=-) '28' font=Noto Sans CJK SC size=12.0 bold=False color=?
+[要点色条] AUTO_SHAPE (1) pos=(0.58,6.73) size=(0.04x0.49)
+   fill=rgb:007B73 line=typeBACKGROUND (5) lw=-
+[课堂提示] AUTO_SHAPE (1) pos=(0.75,6.70) size=(11.40x0.65)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '小结　沿两条关系定位 P03，再回查适用日期与原文。' font=Noto Sans CJK SC size=15.0 bold=True color=?
+
+===== SLIDE 31 =====
+[课程单元] AUTO_SHAPE (1) pos=(0.59,0.25) size=(12.12x0.30)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '第二次课　工作台实操' font=Noto Sans CJK SC size=12.0 bold=True color=?
+[Title] AUTO_SHAPE (1) pos=(0.57,0.56) size=(12.19x0.74)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '实操截图 3　把三份条款建成可查询的图谱' font=Noto Sans CJK SC size=29.0 bold=True color=?
+[Subtitle] AUTO_SHAPE (1) pos=(0.59,1.29) size=(12.19x0.58)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '场景　三份文件都提到 CX-20，需要让程序读出各自的适用条件。' font=Noto Sans CJK SC size=15.5 bold=False color=?
+[运行截图框] AUTO_SHAPE (1) pos=(0.56,1.98) size=(8.44x4.55)
+   fill=rgb:F1F8F5 line=rgb:B8CECA lw=0.9
+[] PICTURE (13) pos=(1.16,1.99) size=(7.25x4.53)
+[Panel heading 0] AUTO_SHAPE (1) pos=(9.31,2.22) size=(3.42x0.38)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '先照原文' font=Noto Sans CJK SC size=17.0 bold=True color=?
+[操作提示 0] AUTO_SHAPE (1) pos=(9.31,2.62) size=(3.35x0.85)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '打开“构建图谱”，查看 P01、P02、P03。' font=Noto Sans CJK SC size=15.5 bold=False color=?
+[分隔线 0] AUTO_SHAPE (1) pos=(9.31,3.45) size=(3.39x0.02)
+   fill=rgb:B8CECA line=typeBACKGROUND (5) lw=-
+[Panel heading 1] AUTO_SHAPE (1) pos=(9.31,3.55) size=(3.42x0.38)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '执行建图' font=Noto Sans CJK SC size=17.0 bold=True color=?
+[操作提示 1] AUTO_SHAPE (1) pos=(9.31,3.96) size=(3.35x0.85)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '点击构建，逐条核对型号、渠道、日期区间和服务月数。' font=Noto Sans CJK SC size=15.5 bold=False color=?
+[分隔线 1] AUTO_SHAPE (1) pos=(9.31,4.78) size=(3.39x0.02)
+   fill=rgb:B8CECA line=typeBACKGROUND (5) lw=-
+[Panel heading 2] AUTO_SHAPE (1) pos=(9.31,4.89) size=(3.42x0.38)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '验证连边' font=Noto Sans CJK SC size=17.0 bold=True color=?
+[操作提示 2] AUTO_SHAPE (1) pos=(9.31,5.29) size=(3.35x0.85)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '沿“远桥商城”找到 P03，回看原文编号。' font=Noto Sans CJK SC size=15.5 bold=False color=?
+[要点色条] AUTO_SHAPE (1) pos=(0.58,6.73) size=(0.04x0.49)
+   fill=rgb:007B73 line=typeBACKGROUND (5) lw=-
+[课堂提示] AUTO_SHAPE (1) pos=(0.75,6.70) size=(11.40x0.65)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '小结　图谱把可用于筛选的关系写清楚，条款原文仍可追溯。' font=Noto Sans CJK SC size=15.0 bold=True color=?
+[页码] AUTO_SHAPE (1) pos=(12.40,6.89) size=(0.41x0.38)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=RIGHT (3), space=-) '31' font=Noto Sans CJK SC size=12.0 bold=False color=?
+
+===== SLIDE 35 =====
+[课程单元] AUTO_SHAPE (1) pos=(0.59,0.26) size=(11.15x0.26)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '第二次课　知识图谱与规则核验' font=Noto Sans CJK SC size=12.0 bold=True color=?
+[Title] AUTO_SHAPE (1) pos=(0.57,0.57) size=(12.29x0.73)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '怎么判断图谱到底帮了多少？' font=Noto Sans CJK SC size=29.0 bold=True color=?
+[Subtitle] AUTO_SHAPE (1) pos=(0.59,1.28) size=(12.19x0.60)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '场景　一次查询选对条款，还看不出系统整体好坏。' font=Noto Sans CJK SC size=16.0 bold=False color=?
+   p(align=LEFT (1), space=-) '问题　怎样比较选条款、最终判断、异常和响应时间？' font=Noto Sans CJK SC size=16.0 bold=False color=?
+[] TABLE (19) pos=(0.59,1.97) size=(12.12x3.75)
+   TABLE rows=6 cols=3 colwidths=[2.79, 5.26, 4.07]
+     row0 h=0.62
+       c0 fill=rgb:143B35 text='指标'
+       c1 fill=rgb:143B35 text='怎样记录'
+       c2 fill=rgb:143B35 text='怎样解释'
+     row1 h=0.62
+       c0 fill=rgb:F3F9F6 text='条款选对率'
+       c1 fill=rgb:F3F9F6 text='选对条款工单数 ÷ 有标准条款的工单数'
+       c2 fill=rgb:F3F9F6 text='检验渠道和版本选择'
+     row2 h=0.62
+       c0 fill=rgb:FFFFFF text='初审结论正确率'
+       c1 fill=rgb:FFFFFF text='正确状态工单数 ÷ 全部测试工单数'
+       c2 fill=rgb:FFFFFF text='涵盖期限内、超期、待补与复核'
+     row3 h=0.62
+       c0 fill=rgb:F3F9F6 text='错误放行'
+       c1 fill=rgb:F3F9F6 text='应超期或应待核验，却判为期限内的单数'
+       c2 fill=rgb:F3F9F6 text='逐笔回看工具记录与出处'
+     row4 h=0.62
+       c0 fill=rgb:FFFFFF text='响应时间'
+       c1 fill=rgb:FFFFFF text='每单重复 3 次，比较中位耗时'
+       c2 fill=rgb:FFFFFF text='两个版本使用相同计时起止点'
+     row5 h=0.62
+       c0 fill=rgb:F3F9F6 text='建库和维护成本'
+       c1 fill=rgb:F3F9F6 text='分别记录文本建索引、建图和校对用时'
+       c2 fill=rgb:F3F9F6 text='一次性准备成本另列'
+[页码] AUTO_SHAPE (1) pos=(12.40,6.89) size=(0.41x0.38)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=RIGHT (3), space=-) '35' font=Noto Sans CJK SC size=12.0 bold=False color=?
+[要点色条] AUTO_SHAPE (1) pos=(0.58,6.73) size=(0.04x0.49)
+   fill=rgb:007B73 line=typeBACKGROUND (5) lw=-
+[课堂提示] AUTO_SHAPE (1) pos=(0.75,6.70) size=(11.40x0.65)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '小结　固定输入与标准答案，比较条款、状态、异常和响应时间。' font=Noto Sans CJK SC size=15.0 bold=True color=?
+
+===== SLIDE 39 =====
+[课程单元] AUTO_SHAPE (1) pos=(0.59,0.26) size=(11.15x0.26)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '实操附录' font=Noto Sans CJK SC size=12.0 bold=True color=?
+[Title] AUTO_SHAPE (1) pos=(0.57,0.57) size=(12.29x0.73)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) 'A1　准备运行环境与课堂数据' font=Noto Sans CJK SC size=29.0 bold=True color=?
+[Subtitle] AUTO_SHAPE (1) pos=(0.59,1.32) size=(12.19x0.47)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '先装 Python 3.10 或更高版本，将 A1 至 A5 备注中的代码顺次复制到同一个 lab_demo.py' font=Noto Sans CJK SC size=17.0 bold=False color=?
+[程序示例] AUTO_SHAPE (1) pos=(0.58,1.97) size=(7.77x4.39)
+   fill=rgb:EDF5F2 line=typeBACKGROUND (5) lw=-
+[代码标签] AUTO_SHAPE (1) pos=(0.83,2.15) size=(7.25x0.42)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '运行前配置' font=Noto Sans CJK SC size=15.0 bold=True color=?
+[示例代码] AUTO_SHAPE (1) pos=(0.83,2.73) size=(7.25x3.29)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) 'MODEL_BASE_URL' font=Noto Sans CJK SC size=14.5 bold=False color=?
+   p(align=LEFT (1), space=-) 'MODEL_NAME' font=Noto Sans CJK SC size=14.5 bold=False color=?
+   p(align=LEFT (1), space=-) 'MODEL_API_KEY' font=Noto Sans CJK SC size=14.5 bold=False color=?
+   p(align=LEFT (1), space=-) 'python lab_demo.py replay' font=Noto Sans CJK SC size=14.5 bold=False color=?
+[要点标题 1] AUTO_SHAPE (1) pos=(8.77,2.15) size=(3.82x0.35)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '在线运行' font=Noto Sans CJK SC size=16.0 bold=True color=?
+[要点 1] AUTO_SHAPE (1) pos=(8.77,2.50) size=(3.82x1.48)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '使用支持工具调用的模型服务，为上方三个环境变量填入地址、模型名和自己的密钥。' font=Noto Sans CJK SC size=15.5 bold=False color=?
+[分隔线] AUTO_SHAPE (1) pos=(8.77,3.96) size=(3.82x0.02)
+   fill=rgb:D8E6E1 line=typeBACKGROUND (5) lw=-
+[要点标题 2] AUTO_SHAPE (1) pos=(8.77,4.04) size=(3.82x0.35)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '离线运行' font=Noto Sans CJK SC size=16.0 bold=True color=?
+[要点 2] AUTO_SHAPE (1) pos=(8.77,4.40) size=(3.82x1.48)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) 'replay 使用预设请求并执行真实查询；可用于观察工具回传。' font=Noto Sans CJK SC size=15.5 bold=False color=?
+[页码] AUTO_SHAPE (1) pos=(12.40,6.89) size=(0.41x0.38)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=RIGHT (3), space=-) '39' font=Noto Sans CJK SC size=12.0 bold=False color=?
+[要点色条] AUTO_SHAPE (1) pos=(0.58,6.73) size=(0.04x0.49)
+   fill=rgb:007B73 line=typeBACKGROUND (5) lw=-
+[课堂提示] AUTO_SHAPE (1) pos=(0.75,6.70) size=(11.40x0.65)
+   fill=typeBACKGROUND (5) line=typeBACKGROUND (5) lw=-
+   p(align=LEFT (1), space=-) '基础地址由课程服务提供，例如包含 /v1 的基础路径。' font=Noto Sans CJK SC size=15.0 bold=True color=?

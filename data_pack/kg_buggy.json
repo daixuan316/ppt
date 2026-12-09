@@ -1,0 +1,166 @@
+{
+  "meta": {
+    "school": "星桥大学",
+    "as_of": "2026-12-04",
+    "seeded_errors": [
+      {
+        "id": "E1",
+        "edge": "R6",
+        "type": "wrong_date",
+        "wrong": "2026-08-31",
+        "right": "2026-09-01",
+        "symptom": "边界题全错一天"
+      },
+      {
+        "id": "E2",
+        "edge": "R4",
+        "type": "missing_edge",
+        "wrong": "缺失",
+        "right": "补 条款→排除→转专业当年",
+        "symptom": "三跳题答成可以评"
+      },
+      {
+        "id": "E3",
+        "edge": "R2",
+        "type": "scope_too_wide",
+        "wrong": "全校学生",
+        "right": "本科生",
+        "symptom": "研究生题被误答"
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "SVC-1",
+      "type": "事项",
+      "label": "学业奖学金评定"
+    },
+    {
+      "id": "CLM-2026",
+      "type": "条款",
+      "label": "POL-2026#5.2"
+    },
+    {
+      "id": "CLM-2025",
+      "type": "条款",
+      "label": "POL-2025#5.2"
+    },
+    {
+      "id": "CLM-EXC",
+      "type": "条款",
+      "label": "POL-2026#附件二#2"
+    },
+    {
+      "id": "OBJ-UG",
+      "type": "对象",
+      "label": "本科生"
+    },
+    {
+      "id": "OBJ-ALL",
+      "type": "对象",
+      "label": "全校学生"
+    },
+    {
+      "id": "OBJ-PG",
+      "type": "对象",
+      "label": "研究生"
+    },
+    {
+      "id": "EXC-1",
+      "type": "情形",
+      "label": "转专业当年"
+    },
+    {
+      "id": "DAY-1",
+      "type": "日期",
+      "label": "2026-09-01"
+    },
+    {
+      "id": "COND-16",
+      "type": "条件",
+      "label": "已认定学分 ≥ 16"
+    },
+    {
+      "id": "STU-1",
+      "type": "学生",
+      "label": "林一 XQ-20240317"
+    },
+    {
+      "id": "MAJ-1",
+      "type": "专业",
+      "label": "计算机学院"
+    }
+  ],
+  "edges": [
+    {
+      "id": "R1",
+      "from": "SVC-1",
+      "to": "CLM-2026",
+      "rel": "依据",
+      "source_span": "POL-2026#1",
+      "valid_from": null,
+      "valid_to": null,
+      "scope": null
+    },
+    {
+      "id": "R2",
+      "from": "CLM-2026",
+      "to": "OBJ-ALL",
+      "rel": "范围",
+      "source_span": "POL-2026#5.1",
+      "valid_from": null,
+      "valid_to": null,
+      "scope": "全校学生"
+    },
+    {
+      "id": "R3",
+      "from": "CLM-2026",
+      "to": "COND-16",
+      "rel": "需要",
+      "source_span": "POL-2026#5.2",
+      "valid_from": null,
+      "valid_to": null,
+      "scope": null
+    },
+    {
+      "id": "R5",
+      "from": "CLM-2026",
+      "to": "CLM-2025",
+      "rel": "取代",
+      "source_span": "POL-2026#附则",
+      "valid_from": "2026-09-01",
+      "valid_to": null,
+      "scope": null
+    },
+    {
+      "id": "R6",
+      "from": "CLM-2026",
+      "to": "DAY-1",
+      "rel": "生效",
+      "source_span": "POL-2026#附则",
+      "valid_from": "2026-08-31",
+      "valid_to": null,
+      "scope": null
+    },
+    {
+      "id": "R7",
+      "from": "EXC-1",
+      "to": "CLM-EXC",
+      "rel": "定义于",
+      "source_span": "POL-2026#附件二#2",
+      "valid_from": null,
+      "valid_to": null,
+      "scope": null
+    },
+    {
+      "id": "R8",
+      "from": "STU-1",
+      "to": "MAJ-1",
+      "rel": "申请转入",
+      "source_span": "STU-2291#L3",
+      "valid_from": "2026-09-01",
+      "valid_to": null,
+      "scope": "申请中"
+    }
+  ]
+}

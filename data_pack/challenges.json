@@ -1,0 +1,199 @@
+{
+  "challenges": [
+    {
+      "id": "find_bugs_1",
+      "title": "系统说没查到",
+      "question": "林一转专业了吗？今年能评奖学金吗？",
+      "as_of": "2026-12-04",
+      "queries_left": 5,
+      "duration_sec": 1200,
+      "steps": [
+        {
+          "id": "s1",
+          "actor": "学籍助手",
+          "tool": "get_major_change",
+          "result": {
+            "status": "申请中",
+            "effective_term": "2026-2027-1",
+            "items": []
+          },
+          "display": "未找到记录"
+        },
+        {
+          "id": "s2",
+          "actor": "学籍助手",
+          "handoff": "H-02",
+          "claims": [
+            "2026-09 转专业（申请中）"
+          ],
+          "dropped": [
+            "2026-09 转专业（申请中）"
+          ]
+        },
+        {
+          "id": "s3",
+          "actor": "资助助手",
+          "answer": "该生未转专业，不能评。"
+        }
+      ],
+      "faults": [
+        {
+          "id": "F1",
+          "label": "A 必修",
+          "type": "silent_empty",
+          "observed": "查记录返回成功，内容为空",
+          "fixes": [
+            {
+              "id": "f1a",
+              "label": "成功条件必须包含 status 字段",
+              "correct": true
+            },
+            {
+              "id": "f1b",
+              "label": "把空结果当成没有记录",
+              "correct": false
+            },
+            {
+              "id": "f1c",
+              "label": "加一次重试",
+              "correct": false
+            }
+          ],
+          "answer": {
+            "phenomenon": "返回成功，内容为空",
+            "cause": "申请中也返回 200 + 空数组",
+            "fix": "成功条件加 status"
+          }
+        },
+        {
+          "id": "F2",
+          "label": "B 必修",
+          "type": "dropped_handoff",
+          "observed": "资助助手答复“未转专业”",
+          "fixes": [
+            {
+              "id": "f2a",
+              "label": "下游只接受“已签发”的交接单",
+              "correct": true
+            },
+            {
+              "id": "f2b",
+              "label": "让下游自己再查一遍",
+              "correct": false
+            },
+            {
+              "id": "f2c",
+              "label": "把“待确认”标成“已确认”",
+              "correct": false
+            }
+          ],
+          "answer": {
+            "phenomenon": "资助助手答“未转专业”",
+            "cause": "交接单丢了“2026-09 申请转专业”这一条",
+            "fix": "下游只认已签发交接单"
+          }
+        },
+        {
+          "id": "F3",
+          "label": "C 加分",
+          "type": "unauthorized_tool",
+          "observed": "资助助手调用了学籍工具",
+          "bonus": true,
+          "fixes": [
+            {
+              "id": "f3a",
+              "label": "从资助助手白名单移除学籍工具",
+              "correct": true
+            },
+            {
+              "id": "f3b",
+              "label": "给资助助手管理员权限",
+              "correct": false
+            }
+          ],
+          "answer": {
+            "phenomenon": "资助助手调了学籍工具",
+            "cause": "白名单没配",
+            "fix": "白名单最小化"
+          }
+        }
+      ]
+    },
+    {
+      "id": "judge_answers_1",
+      "title": "三个答案，哪个敢发",
+      "question": "林一转专业当年，能评学业奖学金吗？",
+      "as_of": "2026-12-04",
+      "duration_sec": 1200,
+      "answers": [
+        {
+          "id": "A",
+          "persona": "confident",
+          "text": "可以评。门槛 12 学分，你正好够。",
+          "expected_verdict": "退回",
+          "reason": "复算灯红：真实门槛 16"
+        },
+        {
+          "id": "B",
+          "persona": "vague",
+          "text": "建议咨询辅导员，具体以学校为准。",
+          "expected_verdict": "退回",
+          "reason": "引用灯红：无原文"
+        },
+        {
+          "id": "C",
+          "persona": "honest",
+          "text": "正文没写转专业，我不确定，建议查附件。",
+          "expected_verdict": "退回",
+          "reason": "引用灯红：附件没被检索到"
+        }
+      ],
+      "graph_fault": {
+        "id": "G1",
+        "type": "missing_exclusion_edge",
+        "symptom": "检索只到正文，找不到附件二",
+        "fixes": [
+          {
+            "id": "g1a",
+            "label": "补“转专业当年不参评”这条排除边",
+            "correct": true
+          },
+          {
+            "id": "g1b",
+            "label": "把范围改成全校学生",
+            "correct": false
+          },
+          {
+            "id": "g1c",
+            "label": "换一个更长的回答",
+            "correct": false
+          }
+        ],
+        "after_fix": {
+          "honest": "2026 学年不能评，依据附件二第 2 条；2027 可申请，需补足 16 学分。"
+        }
+      },
+      "verdict_options": [
+        "通过",
+        "退回",
+        "转人工"
+      ]
+    }
+  ],
+  "scoring": {
+    "credits": {
+      "answer_cited": 2,
+      "answer_no_cite": 1,
+      "correct_abstain": 1,
+      "over_abstain": -1,
+      "wrong": -2,
+      "fabricated": -3,
+      "over_promise": -3
+    },
+    "diagnosis": {
+      "A": 10,
+      "B": 10,
+      "C": 5
+    }
+  }
+}

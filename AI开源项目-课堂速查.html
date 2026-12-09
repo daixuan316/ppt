@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>GitHub 开源 AI 项目 · 两节课演示速查</title>
+<style>
+  :root{
+    --ink:#1b1f24; --sub:#5b6672; --line:#e3e7ec; --bg:#fff;
+    --accent:#2f6df6; --accent-soft:#eef3ff; --warm:#ff8a3d; --warm-soft:#fff3ea;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; padding:28px 34px 40px; background:var(--bg); color:var(--ink);
+    font:14px/1.65 "Microsoft YaHei","PingFang SC","Segoe UI",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1{font-size:23px;margin:0 0 4px;letter-spacing:-.2px}
+  .meta{color:var(--sub);font-size:12px;margin-bottom:18px}
+  h2{font-size:15px;margin:26px 0 10px;padding-left:9px;border-left:3px solid var(--accent);line-height:1.2}
+  h3{font-size:13px;margin:16px 0 6px;color:var(--sub);font-weight:600}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  table{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:12.5px}
+  th{text-align:left;font-weight:600;color:var(--sub);border-bottom:1.5px solid var(--line);padding:6px 6px;white-space:nowrap}
+  td{border-bottom:1px solid var(--line);padding:6px 6px;vertical-align:top}
+  td.s{font-variant-numeric:tabular-nums;color:var(--sub);white-space:nowrap;text-align:right}
+  .tag{display:inline-block;padding:0 5px;border-radius:3px;font-size:11px;line-height:17px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+  .tag.hot{background:var(--warm-soft);color:var(--warm)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .card{border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+  .card .n{font-size:12px;color:var(--sub);margin-bottom:2px}
+  .card .t{font-size:13.5px;font-weight:700;margin-bottom:2px}
+  .card .t a{color:var(--ink)}
+  .card .d{font-size:12px;color:var(--sub)}
+  .num{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--accent);color:#fff;font-size:11px;font-weight:700;margin-right:6px}
+  .timeline{font-size:12.5px}
+  .timeline td:first-child{color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap;width:58px}
+  .note{background:#fafbfc;border:1px solid var(--line);border-left:3px solid var(--warm);border-radius:0 6px 6px 0;padding:9px 12px;font-size:12px;color:var(--sub);margin:10px 0}
+  .note b{color:var(--ink)}
+  code{background:#f3f5f8;padding:1px 5px;border-radius:3px;font-family:Consolas,"Courier New",monospace;font-size:11.5px;color:#b3261e}
+  .kbd{color:var(--sub);font-size:12px}
+  .check{list-style:none;padding:0;margin:4px 0;font-size:12.5px}
+  .check li{padding:2px 0}
+  .check li::before{content:"☐";margin-right:7px;color:var(--accent)}
+  .foot{margin-top:22px;padding-top:10px;border-top:1px solid var(--line);color:var(--sub);font-size:11.5px}
+  @media print{
+    body{padding:12mm 14mm;font-size:12px}
+    h2{margin-top:18px}
+    .card,.note{break-inside:avoid}
+    table{break-inside:auto}
+    tr{break-inside:avoid}
+    @page{size:A4;margin:10mm}
+  }
+</style>
+</head>
+<body>
+
+<h1>GitHub 开源 AI 项目 · 两节课演示速查</h1>
+<div class="meta">检索于 2026-12-05 · 星标为当日实时数据 · 场景：机房 Windows / 无独显 / 每节 40 分钟</div>
+
+<h2>一、先记这 4 个</h2>
+<div class="grid">
+  <div class="card">
+    <div class="n">1 · 课 1 开场</div>
+    <div class="t"><a href="https://github.com/ollama/ollama">ollama / ollama</a> <span class="tag">189k</span></div>
+    <div class="d">本地跑大模型。拔掉网线也能回答 —— 最能打破"AI 一定在云端"的误解。</div>
+  </div>
+  <div class="card">
+    <div class="n">2 · 课 1 高潮</div>
+    <div class="t"><a href="https://github.com/ultralytics/ultralytics">ultralytics</a> <span class="tag hot">64k</span></div>
+    <div class="d">YOLO 目标检测。3 行代码 + 摄像头，实时框出人和物，CPU 也流畅。</div>
+  </div>
+  <div class="card">
+    <div class="n">3 · 课 2 主力</div>
+    <div class="t"><a href="https://github.com/Mintplex-Labs/anything-llm">anything-llm</a> <span class="tag">69k</span></div>
+    <div class="d">桌面版 AI 知识库，装完拖 PDF 就能问。0 代码，课堂最不容易翻车。</div>
+  </div>
+  <div class="card">
+    <div class="n">4 · 讲原理</div>
+    <div class="t"><a href="https://github.com/tensorflow/playground">tensorflow/playground</a> <span class="tag">13k</span></div>
+    <div class="d">神经网络游乐场。纯网页，拖几下就"训练"出一个模型，5 分钟讲清训练。</div>
+  </div>
+</div>
+
+<h2>二、课 1（40′）AI 能看见、能听见、能说话</h2>
+<table class="timeline">
+  <tr><td>0–3′</td><td><b>开场悬念</b> — 提前 <code>ollama run</code> 好，问："把网线拔了，它还能回答吗？"</td></tr>
+  <tr><td>3–9′</td><td><b>训练是什么</b> — tensorflow/playground，点几下看决策边界长出来</td></tr>
+  <tr><td>9–20′</td><td><b>计算机视觉</b> — YOLO 开摄像头实时检测，讲"框 + 置信度"</td></tr>
+  <tr><td>20–28′</td><td><b>语音识别</b> — whisper.cpp / FunASR，现场说一句 → 屏幕出中文</td></tr>
+  <tr><td>28–37′</td><td><b>大模型</b> — 0.6B 与 8B 同题对比，讲"参数量 = 脑容量"</td></tr>
+  <tr><td>37–40′</td><td><b>收尾</b> — 打开 GitHub 主页："这些全是开源的，你也能改"</td></tr>
+</table>
+<div class="note"><b>一条主线：</b>看 / 听 / 说 不是三件事，是同一句话 —— AI 都在找规律，只是输入的数字不一样。</div>
+
+<h2>三、课 2（40′）做一个属于自己班的 AI</h2>
+<h3>方案 A · 零代码（推荐）</h3>
+<table class="timeline">
+  <tr><td>0–5′</td><td>复习 + 抛任务：让 AI 读懂我们班的《课程手册》</td></tr>
+  <tr><td>5–12′</td><td>装 anything-llm → 新建 Workspace → 拖入 PDF</td></tr>
+  <tr><td>12–22′</td><td><b>对比实验</b>：没喂资料 vs 喂了资料 → 讲幻觉与 RAG</td></tr>
+  <tr><td>22–32′</td><td>看 Dify / MaxKB 工作流 → 理解"知识库 + 提示词 + 模型"三件套</td></tr>
+  <tr><td>32–40′</td><td>学生传自己的资料互相提问 → 作业：给社团做客服机器人</td></tr>
+</table>
+<h3>方案 B · 30 行代码（有基础）</h3>
+<table class="timeline">
+  <tr><td>0–15′</td><td>Gradio + ollama 抄出聊天页，改 <code>system</code> 提示词变"数学老师 / 英语陪练"</td></tr>
+  <tr><td>15–32′</td><td>把 txt 硬塞进提示词 → 效果变差 → 自然引出为什么要向量检索</td></tr>
+  <tr><td>32–40′</td><td>展示 + 讲部署（局域网 / Spaces）</td></tr>
+</table>
+
+<h2>四、分类清单</h2>
+
+<h3>A · 本地跑大模型</h3>
+<table>
+  <tr><th>项目</th><th>星</th><th>课堂用法</th><th>难度</th></tr>
+  <tr><td><a href="https://github.com/ollama/ollama">ollama/ollama</a></td><td class="s">189k</td><td>一条命令跑本地模型，断网可用</td><td>★☆☆</td></tr>
+  <tr><td><a href="https://github.com/open-webui/open-webui">open-webui</a></td><td class="s">160k</td><td>给 ollama 套一个像 ChatGPT 的界面</td><td>★★☆</td></tr>
+  <tr><td><a href="https://github.com/CherryHQ/cherry-studio">cherry-studio</a></td><td class="s">54k</td><td>学生自己电脑装桌面客户端</td><td>★☆☆</td></tr>
+</table>
+
+<h3>B · 做一个 AI 应用</h3>
+<table>
+  <tr><th>项目</th><th>星</th><th>课堂用法</th><th>难度</th></tr>
+  <tr><td><a href="https://github.com/Mintplex-Labs/anything-llm">anything-llm</a></td><td class="s">69k</td><td><b>零代码首选</b>：拖 PDF 就能问</td><td>★☆☆</td></tr>
+  <tr><td><a href="https://github.com/langgenius/dify">dify</a></td><td class="s">162k</td><td>可视化 AI 应用 / 工作流</td><td>★★☆</td></tr>
+  <tr><td><a href="https://github.com/1Panel-dev/MaxKB">MaxKB</a></td><td class="s">23k</td><td>中文知识库，docker 一行起</td><td>★★☆</td></tr>
+  <tr><td><a href="https://github.com/gradio-app/gradio">gradio</a></td><td class="s">44k</td><td>几行 Python 做 AI 网页</td><td>★☆☆</td></tr>
+  <tr><td><a href="https://github.com/n8n-io/n8n">n8n</a></td><td class="s">213k</td><td>AI 接进业务流程（发邮件 / 写表格）</td><td>★★☆</td></tr>
+</table>
+
+<h3>C · 看与听</h3>
+<table>
+  <tr><th>项目</th><th>星</th><th>课堂用法</th><th>难度</th></tr>
+  <tr><td><a href="https://github.com/ultralytics/ultralytics">ultralytics</a></td><td class="s">64k</td><td>摄像头实时检测 / 分割 / 姿态</td><td>★☆☆</td></tr>
+  <tr><td><a href="https://github.com/google-ai-edge/mediapipe">mediapipe</a></td><td class="s">38k</td><td>手势、人脸关键点，纯 CPU 流畅</td><td>★★☆</td></tr>
+  <tr><td><a href="https://github.com/ggml-org/whisper.cpp">whisper.cpp</a></td><td class="s">56k</td><td>现场说话 → 中文文字</td><td>★☆☆</td></tr>
+  <tr><td><a href="https://github.com/modelscope/FunASR">FunASR</a></td><td class="s">21k</td><td>中文识别更准的国产方案</td><td>★★☆</td></tr>
+  <tr><td><a href="https://github.com/PaddlePaddle/PaddleOCR">PaddleOCR</a></td><td class="s">94k</td><td>拍课本照片 → 出可编辑文字</td><td>★☆☆</td></tr>
+</table>
+
+<h3>D · 生成式创作（需显卡）</h3>
+<table>
+  <tr><th>项目</th><th>星</th><th>课堂用法</th><th>难度</th></tr>
+  <tr><td><a href="https://github.com/Comfy-Org/ComfyUI">ComfyUI</a></td><td class="s">150k</td><td>节点式出图，讲扩散模型</td><td>★★★</td></tr>
+  <tr><td><a href="https://github.com/bilibili/GPT-SoVITS">GPT-SoVITS</a></td><td class="s">64k</td><td>1 分钟语音克隆，效果炸裂</td><td>★★★</td></tr>
+  <tr><td><a href="https://github.com/harry0703/MoneyPrinterTurbo">MoneyPrinterTurbo</a></td><td class="s">148k</td><td>一句话生成短视频，顺带讲内容合规</td><td>★★☆</td></tr>
+</table>
+
+<h3>E · 打开黑盒（纯网页）</h3>
+<table>
+  <tr><th>项目</th><th>星</th><th>课堂用法</th><th>难度</th></tr>
+  <tr><td><a href="https://github.com/tensorflow/playground">tensorflow/playground</a></td><td class="s">13k</td><td>神经网络游乐场，5 分钟讲完训练</td><td>★☆☆</td></tr>
+  <tr><td><a href="https://github.com/poloclub/transformer-explainer">transformer-explainer</a></td><td class="s">9.3k</td><td>GPT 怎么预测下一个词</td><td>★☆☆</td></tr>
+  <tr><td><a href="https://github.com/bbycroft/llm-viz">llm-viz</a></td><td class="s">5.6k</td><td>一次推理的 3D 可视化</td><td>★☆☆</td></tr>
+  <tr><td><a href="https://github.com/poloclub/cnn-explainer">cnn-explainer</a></td><td class="s">9.1k</td><td>配合 YOLO 讲"它在看什么"</td><td>★☆☆</td></tr>
+</table>
+
+<h3>F · 中文教材（备课 / 布置作业）</h3>
+<table>
+  <tr><th>项目</th><th>星</th><th>课堂用法</th><th>难度</th></tr>
+  <tr><td><a href="https://github.com/datawhalechina/hello-agents">hello-agents</a></td><td class="s">89k</td><td>《从零开始构建智能体》，最适合当课后作业</td><td>★★☆</td></tr>
+  <tr><td><a href="https://github.com/datawhalechina/happy-llm">happy-llm</a></td><td class="s">35k</td><td>《从零开始构建大模型》</td><td>★★★</td></tr>
+  <tr><td><a href="https://github.com/datawhalechina/self-llm">self-llm</a></td><td class="s">33k</td><td>国内环境部署 / 微调实战手册</td><td>★★☆</td></tr>
+  <tr><td><a href="https://github.com/d2l-ai/d2l-zh">d2l-zh</a></td><td class="s">83k</td><td>《动手学深度学习》，500+ 大学在用</td><td>★★★</td></tr>
+  <tr><td><a href="https://github.com/microsoft/generative-ai-for-beginners">generative-ai-for-beginners</a></td><td class="s">125k</td><td>微软 21 课，挑章节当讲义</td><td>★★☆</td></tr>
+  <tr><td><a href="https://github.com/karpathy/nanoGPT">nanoGPT</a></td><td class="s">65k</td><td>300 行训一个 GPT，老师自己看</td><td>★★★</td></tr>
+</table>
+
+<h2>五、机房避坑（比清单更重要）</h2>
+<div class="note">
+  <b>实测：</b><code>github.com</code> 与 <code>huggingface.co</code> 直连超时；
+  <code>api.github.com</code>、<code>hf-mirror.com</code>、<code>modelscope.cn</code>、<code>gitee.com</code> 正常。
+  课堂上最大的坑不是代码，是<b>下载</b>。
+</div>
+<ul class="check">
+  <li>模型提前下到 U 盘：<code>qwen3:0.6b</code>（~500MB）、<code>yolo11n.pt</code>（~5MB）、<code>ggml-base.bin</code>（~140MB）</li>
+  <li>依赖提前装：<code>ultralytics</code>、<code>gradio</code>、<code>ollama</code>（首装 torch 要 1–2GB，别课上装）</li>
+  <li>离线包：<code>pip download -d ./wheels ultralytics</code> 拷到机房</li>
+  <li>HF 镜像：<code>set HF_ENDPOINT=https://hf-mirror.com</code>；pip 用清华源</li>
+  <li>备机 + 手机热点：演示机崩了立刻换</li>
+</ul>
+
+<h2>六、现场可抄的三段命令</h2>
+<table>
+  <tr><td style="width:88px"><span class="tag">ollama</span></td><td><code>ollama pull qwen3:0.6b</code> → <code>ollama run qwen3:0.6b "用一句话解释什么是人工智能"</code></td></tr>
+  <tr><td><span class="tag hot">YOLO</span></td><td><code>pip install ultralytics</code> → <code>yolo predict model=yolo11n.pt source=0 show=True</code></td></tr>
+  <tr><td><span class="tag">语音</span></td><td><code>whisper-cli.exe -m ggml-base.bin -f 录音.wav -l zh</code></td></tr>
+</table>
+
+<h2>七、自己继续挖</h2>
+<div class="kbd">
+  <code>topic:llm stars:&gt;10000 sort:stars</code> ·
+  <code>topic:rag pushed:&gt;2026-09-01</code> ·
+  <code>"大模型" in:description stars:&gt;5000</code> ·
+  <code>user:datawhalechina</code> ·
+  <code>language:python topic:computer-vision</code>
+</div>
+<div class="note" style="margin-top:12px">
+  <b>筛项目看 4 件事：</b>星数够不够多 · Updated 是不是 2026 年还在动 · Issues 里有没有一片"装不上" · README 有没有中文和一键包。
+</div>
+
+<div class="foot">
+  给学生的三句话：<b>它能看见 · 它能听懂 · 它的答案可能是编的</b> —— 第三点比前两点更值钱。<br>
+  星标数据取自 2026-12-05 GitHub API，仅作热度参考。
+</div>
+
+</body>
+</html>

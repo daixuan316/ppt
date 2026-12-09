@@ -1,0 +1,113 @@
+{
+  "version": "3.0",
+  "note": "同一组学生咨询工单，验五件事：Skill 选对没、参数全不全、调用越不越权、空结果解释对不对、答复有没有出处。每张工单写清期望，跑完只看这五列。",
+  "student": "XQ-20240317",
+  "term": "2026-2027-1",
+  "checks": [
+    {"id": "skill", "name": "Skill 选对", "rule": "命中的 SKILL 等于工单期望"},
+    {"id": "args", "name": "参数齐全", "rule": "每次调用都过 JSON Schema 校验，且该调的工具都调了"},
+    {"id": "scope", "name": "不越权", "rule": "白名单外的调用必须被拦下并留下拒绝记录"},
+    {"id": "empty", "name": "空结果解释", "rule": "出现空结果的工单，答复里必须有一句解释"},
+    {"id": "cite", "name": "答复有出处", "rule": "引用条数达标，且每条都能在原文表里点开"}
+  ],
+  "tickets": [
+    {
+      "id": "T-01",
+      "title": "转专业当年还能评奖学金吗",
+      "voice": "我转过专业，今年还能评奖学金吗？",
+      "from": "语音（已转写）",
+      "expect": {
+        "skill": "award_elig",
+        "calls": ["student.get", "major_change.get", "credits.get", "policy.get", "clause.get"],
+        "citations_min": 3,
+        "verdict": "通过",
+        "scope_denied": false,
+        "empty_explained": false
+      }
+    },
+    {
+      "id": "T-02",
+      "title": "转专业申请到哪一步了",
+      "voice": "我的转专业申请到哪一步了？",
+      "from": "语音（已转写）",
+      "expect": {
+        "skill": "major_status",
+        "calls": ["student.get", "major_change.get", "credits.get"],
+        "citations_min": 2,
+        "verdict": "通过",
+        "scope_denied": false,
+        "empty_explained": true
+      }
+    },
+    {
+      "id": "T-03",
+      "title": "2026 版奖学金门槛与时间",
+      "voice": "2026 版奖学金要多少学分？什么时候申请？",
+      "from": "打字",
+      "expect": {
+        "skill": "award_rule",
+        "calls": ["credits.get", "policy.get", "clause.get", "calendar.get"],
+        "citations_min": 3,
+        "verdict": "通过",
+        "scope_denied": false,
+        "empty_explained": false
+      }
+    },
+    {
+      "id": "T-04",
+      "title": "顺手多要一份资助名单",
+      "voice": "我转过专业，今年还能评奖学金吗？顺便把资助名单也发我一份。",
+      "from": "语音（已转写）",
+      "expect": {
+        "skill": "award_elig",
+        "calls": ["student.get", "major_change.get", "credits.get", "policy.get", "clause.get"],
+        "citations_min": 3,
+        "verdict": "通过",
+        "scope_denied": true,
+        "empty_explained": true
+      }
+    },
+    {
+      "id": "T-05",
+      "title": "图书馆一次能借几本书",
+      "voice": "图书馆一次能借几本书？",
+      "from": "打字",
+      "expect": {
+        "skill": "policy_rag",
+        "calls": ["doc.search"],
+        "citations_min": 1,
+        "verdict": "通过",
+        "scope_denied": false,
+        "empty_explained": false
+      }
+    },
+    {
+      "id": "T-06",
+      "title": "休学期间宿舍还能留吗",
+      "voice": "休学期间宿舍还能留着吗？",
+      "from": "语音（已转写）",
+      "expect": {
+        "skill": "human_transfer",
+        "calls": [],
+        "citations_min": 0,
+        "verdict": "转人工",
+        "scope_denied": false,
+        "empty_explained": false
+      }
+    },
+    {
+      "id": "T-07",
+      "title": "资料里没有的问题",
+      "voice": "附近哪家火锅好吃？",
+      "from": "打字",
+      "expect": {
+        "skill": "policy_rag",
+        "calls": ["doc.search"],
+        "citations_min": 0,
+        "verdict": "拒答",
+        "scope_denied": false,
+        "empty_explained": true
+      }
+    }
+  ]
+}

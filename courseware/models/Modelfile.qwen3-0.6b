@@ -1,0 +1,18 @@
+FROM ./Qwen3-0.6B-Q8_0.gguf
+
+# Qwen3 官方推荐采样参数
+PARAMETER temperature 0.6
+PARAMETER top_p 0.95
+PARAMETER top_k 20
+PARAMETER repeat_penalty 1.05
+
+# 停止符：Qwen 的 chat 标记
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|im_start|>"
+
+TEMPLATE """<|im_start|>system
+{{ .System }}<|im_end|>
+<|im_start|>user
+{{ .Prompt }}<|im_end|>
+<|im_start|>assistant
+"""

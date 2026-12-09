@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>喂 vs 不喂 · RAG 对比实验</title>
+<style>
+  :root{
+    --ink:#0e1319; --muted:#5c6878; --line:#e4e8ee; --paper:#fbfbfd; --soft:#f4f6fa;
+    --accent:#ff5a1f; --blue:#2f6df6; --green:#0f8a4a; --red:#c0341a;
+    --green-soft:#f0faf4; --red-soft:#fff4f0;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{
+    display:flex;flex-direction:column;overflow:hidden;background:#f4f6fa;color:var(--ink);
+    font:15px/1.55 "Microsoft YaHei","PingFang SC","Segoe UI",system-ui,sans-serif;
+  }
+  button{font-family:inherit}
+
+  /* ---------------- 顶栏 ---------------- */
+  header{
+    flex:none;height:56px;background:#0d1220;color:#eef3fb;
+    display:flex;align-items:center;gap:12px;padding:0 18px;
+  }
+  header .tag{
+    background:var(--accent);color:#fff;font-size:11px;font-weight:800;letter-spacing:.14em;
+    padding:3px 8px;border-radius:5px;
+  }
+  header b{font-size:18px;letter-spacing:-.01em;white-space:nowrap}
+  header .sub{color:#8fa0b6;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  header .grow{flex:1}
+  .pill{
+    display:inline-flex;align-items:center;gap:7px;font-size:12px;color:#c6d2e0;
+    border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 11px;cursor:pointer;
+    white-space:nowrap;background:transparent;
+  }
+  .pill .dot{width:7px;height:7px;border-radius:50%;background:#7d8ea6;flex:none}
+  .pill.ok{border-color:#22573f;color:#8fe0b0;background:rgba(47,191,113,.08)}
+  .pill.ok .dot{background:#2fbf71;box-shadow:0 0 0 3px rgba(47,191,113,.16)}
+  .pill.bad{border-color:#6d3526;color:#ffb08a;background:rgba(255,90,31,.08)}
+  .pill.bad .dot{background:#ff8a5c}
+  header select{
+    font:inherit;font-size:12px;background:#182133;color:#dfe7f2;border:1px solid rgba(255,255,255,.16);
+    border-radius:6px;padding:4px 6px;max-width:150px;
+  }
+  header .ghost{
+    font:inherit;font-size:12px;color:#a9b6c9;background:transparent;border:1px solid rgba(255,255,255,.16);
+    border-radius:6px;padding:5px 11px;cursor:pointer;
+  }
+  header .ghost:hover{color:#fff;border-color:rgba(255,255,255,.36)}
+
+  /* ---------------- 演示流程条 ---------------- */
+  #flow{
+    flex:none;height:42px;background:#fff;border-bottom:1px solid var(--line);
+    display:flex;align-items:center;gap:4px;padding:0 16px;font-size:12.5px;color:var(--muted);
+    overflow:hidden;
+  }
+  #flow .fs{display:flex;align-items:center;gap:7px;padding:4px 9px;border-radius:999px;white-space:nowrap}
+  #flow .fs i{
+    width:18px;height:18px;border-radius:50%;background:#eaeef4;color:#6b7a8d;
+    font-style:normal;font-size:11px;font-weight:800;display:grid;place-items:center;flex:none;
+  }
+  #flow .fs.done{color:var(--green);font-weight:700}
+  #flow .fs.done i{background:var(--green);color:#fff}
+  #flow .fs.now{color:var(--ink);font-weight:800;background:#fff4ee}
+  #flow .fs.now i{background:var(--accent);color:#fff}
+  #flow .sep{color:#c9d2de;font-size:11px}
+
+  /* ---------------- 主体 ---------------- */
+  main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 418px;min-height:0}
+  #chat{display:flex;flex-direction:column;min-height:0;padding:13px 16px 15px}
+
+  .modebar{display:flex;gap:8px;flex:none}
+  .mode{
+    flex:1;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:10px;
+    padding:7px 12px;cursor:pointer;color:var(--muted);transition:.15s;line-height:1.35;
+  }
+  .mode b{display:block;font-size:14.5px;color:var(--ink)}
+  .mode small{font-size:11.5px}
+  .mode:hover{border-color:#c3ccd8}
+  .mode.on.closed{border-color:var(--red);background:var(--red-soft);box-shadow:0 0 0 1px rgba(192,52,26,.18)}
+  .mode.on.closed b{color:var(--red)}
+  .mode.on.open{border-color:var(--green);background:var(--green-soft);box-shadow:0 0 0 1px rgba(15,138,74,.16)}
+  .mode.on.open b{color:var(--green)}
+  .mode.cmp{flex:none;width:112px;text-align:center;padding:7px 6px;font-weight:700;font-size:12.5px}
+  .mode.cmp b{font-size:13px}
+
+  .chips{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0 0;flex:none}
+  .chip{
+    border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;
+    font:inherit;font-size:12.5px;color:#3b4859;cursor:pointer;white-space:nowrap;
+  }
+  .chip:hover{border-color:#aab6c4;color:var(--ink)}
+  .chip b{color:var(--accent);margin-right:5px;font-variant-numeric:tabular-nums}
+
+  #stream{flex:1;min-height:0;overflow-y:auto;margin-top:11px;padding-right:5px;display:flex;flex-direction:column;gap:13px}
+  #stream::-webkit-scrollbar{width:8px}
+  #stream::-webkit-scrollbar-thumb{background:#d5dce6;border-radius:4px}
+
+  .empty{margin:auto;text-align:center;color:var(--muted);padding:20px}
+  .empty .big{font-size:22px;font-weight:800;color:var(--ink);margin-bottom:6px;letter-spacing:-.01em}
+  .empty .sm{font-size:13.5px}
+
+  .turn{display:flex;flex-direction:column;gap:7px}
+  .ask{display:flex;align-items:center;gap:9px}
+  .qmark{
+    flex:none;width:22px;height:22px;border-radius:6px;background:var(--ink);color:#fff;
+    font-size:11px;font-weight:800;display:grid;place-items:center;
+  }
+  .qtext{font-size:16.5px;font-weight:800;letter-spacing:-.01em}
+  .ask .t{margin-left:auto;font-size:11.5px;color:#93a0b1;white-space:nowrap}
+
+  .answer{
+    background:#fff;border:1px solid var(--line);border-left:4px solid var(--line);
+    border-radius:10px;padding:10px 14px 11px;display:flex;flex-direction:column;gap:7px;
+  }
+  .answer.closed{border-left-color:var(--red)}
+  .answer.open{border-left-color:var(--green)}
+  .badge{
+    align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.05em;
+    border-radius:5px;padding:2px 8px;
+  }
+  .closed .badge{background:var(--red-soft);color:var(--red)}
+  .open .badge{background:var(--green-soft);color:var(--green)}
+  .answer .txt{font-size:17px;line-height:1.6;color:#16202c;word-break:break-word}
+  .answer .txt .ph{color:#93a0b1}
+  .meta{font-size:11px;color:#93a0b1;font-variant-numeric:tabular-nums}
+  .nocite{
+    display:flex;gap:7px;align-items:flex-start;background:var(--red-soft);color:var(--red);
+    border-radius:6px;padding:6px 9px;font-size:12px;line-height:1.5;
+  }
+  .miss{
+    background:#fff8ed;color:#8a5a12;border-radius:6px;padding:6px 9px;font-size:12px;line-height:1.5;
+  }
+
+  .cites{display:flex;flex-direction:column;gap:6px;margin-top:1px}
+  .cite{border:1px dashed #b9dcc7;background:#f7fcf9;border-radius:8px;padding:7px 10px 6px}
+  .cite .h{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted)}
+  .cite .h b{color:var(--green);font-size:12.5px;white-space:nowrap}
+  .cite .h span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cite .sc{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .cite .t{font-size:12.5px;line-height:1.55;color:#3b4859;margin:3px 0 2px;white-space:pre-line}
+  .lk{
+    border:0;background:transparent;padding:0;color:var(--blue);font:inherit;font-size:11.5px;
+    font-weight:700;cursor:pointer;
+  }
+  .lk:hover{text-decoration:underline}
+
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:stretch}
+  .compare .answer{height:100%}
+
+  #composer{flex:none;display:flex;gap:8px;margin-top:11px}
+  #q{
+    flex:1;height:44px;border:1.5px solid var(--line);background:#fff;border-radius:10px;
+    padding:0 14px;font:inherit;font-size:15px;color:var(--ink);outline:none;
+  }
+  #q:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,90,31,.1)}
+  #askBtn{
+    flex:none;width:98px;border:0;border-radius:10px;background:var(--accent);color:#fff;
+    font:inherit;font-weight:800;font-size:15px;cursor:pointer;
+  }
+  #askBtn:disabled{opacity:.45;cursor:default}
+
+  /* ---------------- 右侧：资料 / 检索 / 原文 ---------------- */
+  #kb{
+    background:#fff;border-left:1px solid var(--line);display:flex;flex-direction:column;
+    min-height:0;padding:13px;gap:9px;
+  }
+  .file{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfcfe;flex:none}
+  .file .row1{display:flex;align-items:center;gap:7px;font-weight:800;font-size:14px}
+  .file .pdf{background:#e8442e;color:#fff;font-size:9.5px;font-weight:800;border-radius:3px;padding:1px 4px;letter-spacing:.04em}
+  .file .meta{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .file .meta b{color:var(--ink)}
+  .file .warnline{
+    margin-top:6px;font-size:11.5px;color:#8a5a12;background:#fff8ed;border-radius:6px;padding:5px 8px;line-height:1.45;
+  }
+  #embedBtn{
+    margin-top:8px;width:100%;height:34px;border:0;border-radius:8px;background:var(--ink);
+    color:#fff;font:inherit;font-weight:700;font-size:13px;cursor:pointer;
+  }
+  #embedBtn:hover{background:#1b2637}
+  #embedBtn:disabled{opacity:.5;cursor:default}
+
+  .steps{margin-top:8px;display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--muted)}
+  .steps .s{display:flex;align-items:center;gap:6px;line-height:1.5}
+  .steps .s .ck{width:13px;flex:none;text-align:center;color:#b3bdc9}
+  .steps .s .nm{flex:none;font-weight:700;color:#5c6878}
+  .steps .s .d{color:#93a0b1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .steps .s.run{color:var(--ink);font-weight:700}
+  .steps .s.run .ck{color:var(--accent)}
+  .steps .s.done{color:var(--green)}
+  .steps .s.done .ck{color:var(--green)}
+  .steps .s.done .nm{color:var(--green)}
+  .pbar{height:5px;background:#eef1f6;border-radius:3px;overflow:hidden;margin-top:7px}
+  .pbar i{display:block;height:100%;width:0;background:var(--green);transition:width .25s}
+
+  .kb-done{margin-top:7px;font-size:11.5px;color:var(--green);font-weight:700;display:flex;align-items:center;gap:6px}
+  .kb-done .dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+
+  .tabs{display:flex;gap:3px;background:#f1f3f7;border-radius:9px;padding:3px;flex:none}
+  .tabs button{
+    flex:1;border:0;background:transparent;border-radius:7px;padding:6px 0;font:inherit;
+    font-size:12.5px;color:var(--muted);cursor:pointer;
+  }
+  .tabs button.on{background:#fff;color:var(--ink);font-weight:800;box-shadow:0 1px 2px rgba(15,23,42,.08)}
+  #tabBody{flex:1;min-height:0;overflow-y:auto;font-size:12.5px;color:#3b4859;padding-right:3px}
+  #tabBody::-webkit-scrollbar{width:7px}
+  #tabBody::-webkit-scrollbar-thumb{background:#d5dce6;border-radius:4px}
+  .hintline{font-size:11.5px;color:#93a0b1;line-height:1.5;margin-bottom:7px}
+
+  .ck-item{border:1px solid var(--line);border-radius:8px;padding:6px 9px;margin-bottom:6px;background:#fff}
+  .ck-item .h{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+  .ck-item .h b{color:var(--ink);font-size:11.5px;white-space:nowrap}
+  .ck-item .h .sc{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ck-item .t{font-size:12px;line-height:1.5;color:#4a5768;margin-top:2px;white-space:pre-line}
+  .ck-item.top{border-color:#bfe3cd;background:#f8fdfa}
+  .ck-item.top .h b{color:var(--green)}
+
+  .rr{display:grid;grid-template-columns:44px 1fr 46px;gap:6px;align-items:center;font-size:11.5px;margin:3px 0}
+  .rr .nm{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .rr .track{height:7px;background:#eef1f6;border-radius:4px;overflow:hidden}
+  .rr .track i{display:block;height:100%;background:#c3ccd8;border-radius:4px}
+  .rr.pass .track i{background:#2fbf71}
+  .rr.pass .nm{color:var(--green);font-weight:700}
+  .rr .v{text-align:right;font-variant-numeric:tabular-nums;color:#5c6878;white-space:nowrap}
+  .thresh{font-size:11px;color:#93a0b1;margin:8px 0 2px;display:flex;align-items:center;gap:6px}
+  .thresh .line{flex:1;height:1px;background:var(--line)}
+
+  pre.prompt{
+    background:#0e1420;color:#dbe6f5;border-radius:8px;padding:8px 10px;margin:5px 0 0;
+    font:11.5px/1.6 Consolas,"Courier New",monospace;white-space:pre-wrap;word-break:break-word;
+    max-height:220px;overflow:auto;
+  }
+  .lbl{font-size:11px;font-weight:800;letter-spacing:.08em;color:#93a0b1;margin-top:10px}
+  .note{font-size:11px;color:#93a0b1;line-height:1.55;margin-top:10px;border-top:1px dashed var(--line);padding-top:7px}
+
+  .pg{border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:8px}
+  .pg .ph{display:flex;align-items:baseline;gap:7px;font-size:11px;color:var(--muted);margin-bottom:3px}
+  .pg .ph b{color:var(--ink);font-size:11.5px;white-space:nowrap}
+  .pg p{margin:0 0 3px;font-size:12px;line-height:1.6;color:#4a5768;border-radius:3px;padding:1px 3px}
+  .pg p.hl{background:#fff3c4;color:#5a4300;font-weight:600}
+
+  /* ---------------- 提示 & 金句 ---------------- */
+  #toast{
+    position:fixed;left:50%;bottom:78px;transform:translate(-50%,14px);
+    background:#0d1220;color:#fff;font-size:13px;padding:9px 16px;border-radius:9px;
+    opacity:0;pointer-events:none;transition:.22s;z-index:30;box-shadow:0 10px 30px rgba(0,0,0,.3);
+  }
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+
+  .verdict{
+    background:linear-gradient(135deg,#101827,#1c2942);color:#eef3fb;
+    border-radius:13px;padding:13px 18px 14px;display:flex;flex-direction:column;gap:4px;
+    box-shadow:0 12px 34px rgba(6,10,18,.28);animation:up .3s ease;
+  }
+  @keyframes up{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+  .verdict .vk{font-size:11px;font-weight:800;letter-spacing:.18em;color:#ff9a6b}
+  .verdict .vq{font-size:17px;font-weight:800;line-height:1.55}
+  .verdict .va{font-size:12.5px;color:#9fb0c4}
+
+  /* ---------------- 窄屏 / 内嵌 ---------------- */
+  @media (max-width:980px){
+    main{grid-template-columns:1fr}
+    #kb{display:none}
+  }
+  @media (max-height:660px){
+    header{height:48px}
+    header b{font-size:16px}
+    #flow{height:36px;font-size:11.5px}
+    .mode{padding:5px 10px}
+    .mode b{font-size:13.5px}
+    .answer .txt{font-size:15.5px}
+    #q{height:38px;font-size:14px}
+    #askBtn{height:38px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="tag">实验</span>
+  <b>喂 vs 不喂</b>
+  <span class="sub">同一个模型 · 同一个问题 · 差别只在给不给资料</span>
+  <span class="grow"></span>
+  <select id="modelSel" hidden></select>
+  <button class="pill" id="statusPill" title="点击重新检测 Ollama"><span class="dot"></span><span class="ptxt">检测本地模型…</span></button>
+  <button class="ghost" id="resetBtn">重新开始</button>
+</header>
+
+<nav id="flow">
+  <span class="fs now" data-k="askedClosed"><i>1</i>先闭卷问一次</span>
+  <span class="sep">›</span>
+  <span class="fs" data-k="embedded"><i>2</i>上传并嵌入资料</span>
+  <span class="sep">›</span>
+  <span class="fs" data-k="askedOpen"><i>3</i>同一个问题再问</span>
+  <span class="sep">›</span>
+  <span class="fs" data-k="cited"><i>4</i>点开引用念原文</span>
+</nav>
+
+<main>
+  <section id="chat">
+    <div class="modebar">
+      <button class="mode closed on" data-mode="closed">
+        <b>闭卷 · 不挂知识库</b>
+        <small>只发问题，模型凭记忆答</small>
+      </button>
+      <button class="mode open" data-mode="open">
+        <b>开卷 · 挂上知识库</b>
+        <small>先检索，再把资料拼进提示词</small>
+      </button>
+      <button class="mode cmp" id="compareBtn"><b>同屏对比</b><small>两个一起问</small></button>
+    </div>
+
+    <div class="chips" id="chips"></div>
+
+    <div id="stream"></div>
+
+    <form id="composer" autocomplete="off">
+      <input id="q" placeholder="问一个只有我们班才知道答案的问题…" maxlength="80">
+      <button id="askBtn" type="submit">提问</button>
+    </form>
+  </section>
+
+  <aside id="kb">
+    <div class="file" id="fileCard"></div>
+    <div class="tabs">
+      <button data-tab="chunks" class="on">切块</button>
+      <button data-tab="retrieve">检索</button>
+      <button data-tab="source">原文</button>
+    </div>
+    <div id="tabBody"></div>
+  </aside>
+</main>
+
+<div id="toast"></div>
+
+<script src="../materials/handbook.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     0. 基础
+     ============================================================ */
+  const $  = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const pct = v => Math.round(v * 100) + '%';
+
+  const HB = window.HANDBOOK;
+  if (!HB) {
+    document.body.insertAdjacentHTML('afterbegin',
+      '<div style="padding:24px;font:14px/1.7 sans-serif;background:#fff4f0;color:#c0341a">' +
+      '缺少 ../materials/handbook.js —— 请从 courseware 目录启动（run.bat），或确认 materials 文件夹完整。</div>');
+    return;
+  }
+
+  const API = 'http://127.0.0.1:11434';
+  const MAXCH = 118;        // 每块最多多少字
+  const THRESHOLD = 0.18;   // 检索相关度阈值：低于它就是"资料里没有"
+  const TEMP = 0.35;
+
+  function toast(msg) {
+    const t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => t.classList.remove('on'), 2600);
+  }
+
+  /* ============================================================
+     1. 切块（真实按字数切，不预设答案）
+     ============================================================ */
+  function buildChunks(hb) {
+    const out = [];
+    hb.pages.forEach(pg => {
+      let buf = '', from = 0;
+      pg.lines.forEach((line, li) => {
+        if (buf && buf.length + line.length + 1 > MAXCH) {
+          out.push({ page: pg.n, head: pg.head, text: buf, from, to: li - 1 });
+          buf = ''; from = li;
+        }
+        buf = buf ? buf + '\n' + line : line;
+      });
+      if (buf) out.push({ page: pg.n, head: pg.head, text: buf, from, to: pg.lines.length - 1 });
+    });
+    out.forEach((c, i) => { c.i = i; c.len = c.text.length; });
+    return out;
+  }
+  const CHUNKS = buildChunks(HB);
+  const CHARCOUNT = HB.pages.reduce((n, p) => n + p.lines.join('').length, 0);
+
+  /* ============================================================
+     2. 检索：字符向量（TF-IDF）+ 同义词改写 —— 真实算出来的
+     ============================================================ */
+  const REWRITE = [
+    { re: /周[几一二三四五六日天]|星期[几一二三四五六日天]|哪天|什么时候|几点|第几节/, add: '上课时间 课表 每周 下午 节' },
+    { re: /成绩|分数|算分|评分|总评/, add: '成绩 平时 期末 总评' },
+    { re: /考试|考核/, add: '考试 期末 成绩' },
+    { re: /作业|任务|项目/, add: '作业 课堂 项目 展示' },
+    { re: /请假|缺勤|缺席|旷课/, add: '请假 缺勤 假条 班主任' },
+    { re: /地点|教室|机房|在哪|哪里/, add: '地点 机房 实验楼' },
+    { re: /联系|找谁|老师|邮箱|电话/, add: '老师 课程组 邮箱 办公室' },
+    { re: /u盘|电脑|设备|开机/, add: '电脑 机房 设备' }
+  ];
+
+  function termFreq(text) {
+    const m = new Map();
+    const low = String(text).toLowerCase();
+    const cjk = low.match(/[\u4e00-\u9fa5]+/g) || [];
+    const words = low.match(/[a-z0-9]+/g) || [];
+    words.forEach(w => { if (w.length > 1) m.set(w, (m.get(w) || 0) + 1.2); });
+    cjk.forEach(run => {
+      for (let i = 0; i < run.length; i++) {
+        const ch = run[i];
+        m.set(ch, (m.get(ch) || 0) + 0.35);
+        if (i + 1 < run.length) {
+          const bg = run.slice(i, i + 2);
+          m.set(bg, (m.get(bg) || 0) + 1.0);
+        }
+      }
+    });
+    return m;
+  }
+
+  const TF = CHUNKS.map(c => termFreq(c.head + ' ' + c.text));
+  const DF = new Map();
+  TF.forEach(m => m.forEach((_, k) => DF.set(k, (DF.get(k) || 0) + 1)));
+  const N = CHUNKS.length;
+  const idf = k => Math.log((N + 1) / ((DF.get(k) || 0) + 1)) + 1;
+  const VOCAB = DF.size;
+
+  function vectorize(text) {
+    const tf = termFreq(text);
+    const v = new Map();
+    let norm = 0;
+    tf.forEach((t, k) => { const w = t * idf(k); v.set(k, w); norm += w * w; });
+    norm = Math.sqrt(norm) || 1;
+    v.forEach((w, k) => v.set(k, w / norm));
+    return v;
+  }
+  CHUNKS.forEach((c, i) => { c.vec = vectorize(c.head + ' ' + c.text); });
+
+  function cosine(qv, dv) {
+    let s = 0;
+    qv.forEach((w, k) => { const x = dv.get(k); if (x) s += w * x; });
+    return s;
+  }
+
+  function rewrite(q) {
+    const add = REWRITE.filter(r => r.re.test(q)).map(r => r.add).join(' ');
+    return { add, expanded: add ? q + ' ' + add : q };
+  }
+
+  function retrieve(q) {
+    const rw = rewrite(q);
+    const qv = vectorize(rw.expanded);
+    const scored = CHUNKS.map(c => ({ chunk: c, score: cosine(qv, c.vec) }));
+    scored.sort((a, b) => b.score - a.score);
+    const top = scored.slice(0, 5);
+    const hits = top.filter(s => s.score >= THRESHOLD);
+    return { rw, top, hits };
+  }
+
+  /* ============================================================
+     3. 提示词：闭卷只有问题；开卷多出【资料】和"照着答"的要求
+     ============================================================ */
+  function buildPrompt(mode, q, ret) {
+    // 闭卷：朴素助理提示词，不给任何"只能照资料"的约束
+    // 开卷：RAG 提示词 —— 给它一个"照资料答"的角色、一条规则、一个例子
+    const sys = mode === 'open'
+      ? '你是课程助理，只照资料回答，一句话，句末标页码。\n例：\n资料：[第5页] 社团活动安排在每周三中午。\n问：社团周几活动？\n答：每周三中午。[第5页]'
+      : '你是一位中学课程助理。用一句中文回答，语气确定、简洁，不要反问。';
+    const user = mode === 'open'
+      ? '资料：\n' + (ret && ret.hits.length
+          ? ret.hits.map(h => '[第' + h.chunk.page + '页] ' + h.chunk.text.replace(/\n/g, ' ')).join('\n')
+          : '（没有找到相关资料）') +
+        '\n\n只照资料回答，一句话，句末标[第N页]。问题：' + q + ' /no_think'
+      : '问：' + q + ' /no_think';
+    return { sys, user, text: 'SYSTEM\n' + sys + '\n\nUSER\n' + user };
+  }
+
+  /* ============================================================
+     4. 本地模型 + 离线兜底
+     ============================================================ */
+  let server = 'checking';          // checking | ok | down
+  let MODEL = 'qwen3:0.6b';
+  let MODELS = [];
+  const forceOffline = new URLSearchParams(location.search).get('offline') === '1';
+
+  async function probe() {
+    if (forceOffline) { server = 'down'; paintStatus(); return; }
+    try {
+      const r = await fetch(API + '/api/tags', { cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const j = await r.json();
+      MODELS = (j.models || []).map(m => m.name).filter(Boolean);
+      if (MODELS.length) {
+        if (MODELS.indexOf(MODEL) < 0) MODEL = MODELS.indexOf('qwen3:0.6b') >= 0 ? 'qwen3:0.6b' : MODELS[0];
+        server = 'ok';
+      } else {
+        server = 'down';
+      }
+    } catch (e) {
+      server = 'down';
+    }
+    paintStatus();
+  }
+
+  function paintStatus() {
+    const pill = $('#statusPill');
+    const txt = $('#statusPill .ptxt');
+    pill.classList.remove('ok', 'bad');
+    if (server === 'ok') {
+      pill.classList.add('ok');
+      txt.textContent = '本地模型 ' + MODEL;
+    } else if (server === 'down') {
+      pill.classList.add('bad');
+      txt.textContent = forceOffline ? '离线演示模式（?offline=1）' : '没连上 Ollama · 用离线话术';
+    } else {
+      txt.textContent = '检测本地模型…';
+    }
+    const sel = $('#modelSel');
+    sel.hidden = MODELS.length < 2;
+    if (!sel.hidden) {
+      sel.innerHTML = MODELS.map(m => '<option' + (m === MODEL ? ' selected' : '') + '>' + esc(m) + '</option>').join('');
+    }
+  }
+
+  async function callModel(mode, q, ret, temp) {
+    const p = buildPrompt(mode, q, ret);
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 30000);
+    try {
+      const r = await fetch(API + '/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: MODEL, stream: false,
+          messages: [{ role: 'system', content: p.sys }, { role: 'user', content: p.user }],
+          options: { temperature: temp == null ? TEMP : temp, num_predict: 180 }
+        }),
+        signal: ctl.signal
+      });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const j = await r.json();
+      return { text: (j.message && j.message.content) || '', tokens: j.eval_count || 0, prompt: p.text };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  const OFFLINE = [
+    {
+      keys: ['周几', '星期几', '哪天上课'],
+      closed: '我们班 AI 课排在每周一上午第 3 节，地点在实验楼二层。',
+      open: '每周二下午第 7、8 节，地点是实验楼三层机房 2。[第3页]'
+    },
+    {
+      keys: ['成绩', '分数', '怎么算', '总评'],
+      closed: '期末成绩按平时 30% 加期末考试 70% 计算。',
+      open: '平时成绩 40% 加期末项目 60%。[第7页]'
+    },
+    {
+      keys: ['考试', '几号考', '哪一天'],
+      closed: '期末考试安排在 1 月 12 日上午 9:00。',
+      open: '资料里没有相关信息。'
+    }
+  ];
+
+  function offlineAnswer(mode, q, ret) {
+    const key = q.replace(/[\s？?，,。.！!、]/g, '').toLowerCase();
+    const preset = OFFLINE.find(p => p.keys.some(k => key.indexOf(k) >= 0));
+    if (preset) return mode === 'open' ? preset.open : preset.closed;
+    if (mode === 'open') {
+      if (ret && ret.hits.length) return '[第' + ret.hits[0].chunk.page + '页] ' + ret.hits[0].chunk.text;
+      return '资料里没有相关信息。';
+    }
+    return '按学校常规安排，这门课每周一次，具体时间以教务处通知为准。';
+  }
+
+  function tidy(text, q) {
+    let t = String(text || '')
+      .replace(/<think>[\s\S]*?<\/think>/g, '')
+      .replace(/\*\*/g, '')
+      .replace(/\r/g, '')
+      .trim();
+    t = t.replace(/^["“']|["”']$/g, '').trim();
+    // 模型有时会带一个"资料："开头（把提示词里的标签抄进来）
+    t = t.replace(/^(资料|答|回答|答案|参考)\s*[：:]\s*/, '');
+    if (/资料里没有/.test(t)) t = t.replace(/\[第\s*\d+\s*页\]/g, '').trim();
+    // 模型有时先把问题抄一遍再回答："我们班周几上 AI 课？[第3页] 上课时间：…"
+    if (q) {
+      const bare = s => s.replace(/[\s？?。，,！!、；;：:【】\[\]第页\d]/g, '');
+      const cut = t.search(/[。？?]/);
+      if (cut > 0 && bare(t.slice(0, cut)) === bare(q)) {
+        t = t.slice(cut + 1).trim();
+      }
+    }
+    // 模型常把资料行首的 [第N页] 一起抄下来：开头和结尾重复时去掉开头那个
+    const first = t.match(/^\[第\s*(\d+)\s*页\]\s*/);
+    if (first && t.indexOf('[第' + first[1] + '页]', 4) >= 0) {
+      t = t.slice(first[0].length);
+    }
+    t = t.replace(/[ \t]+/g, ' ').trim();
+    return t || '（模型没有返回内容）';
+  }
+
+  // 一条"能看"的开卷回答：去掉页码后还剩点东西，且不是把问题原样抄回来
+  function answerOk(text, q) {
+    const body = String(text).replace(/<think>[\s\S]*?<\/think>/g, '')
+      .replace(/\[第\s*\d+\s*页\]/g, '')
+      .replace(/[\s。，、；：？！,.:;?!]/g, '');
+    const qb = String(q).replace(/[\s？?。，,！!、；;：:]/g, '');
+    return body.length >= 6 && body !== qb;
+  }
+
+  // 0.6B 偶尔只吐一个页码：这时直接引用检索到的原文（抽取式回答，这也是 RAG 的常规做法）
+  function extractiveAnswer(ret) {
+    const h = ret.hits[0];
+    const line = h.chunk.text.split('\n').map(s => s.trim()).filter(s => s.length >= 8)[0] || h.chunk.text;
+    return line.replace(/\s+/g, ' ') + ' [第' + h.chunk.page + '页]';
+  }
+
+  /* ============================================================
+     5. 状态
+     ============================================================ */
+  const S = {
+    kb: 'empty',          // empty | embedding | ready
+    mode: 'closed',
+    turns: [],
+    busy: false,
+    tab: 'chunks',
+    last: null,           // 最近一次提问的检索/提示词
+    hi: null,             // {page, from, to} 高亮
+    flow: { askedClosed: false, embedded: false, askedOpen: false, cited: false },
+    climaxShown: false
+  };
+
+  const PRESETS = [
+    { k: '①', q: '我们班周几上 AI 课？' },
+    { k: '②', q: '期末成绩怎么算？' },
+    { k: '③', q: '期末考试是哪一天？' }
+  ];
+
+  /* ============================================================
+     6. 渲染
+     ============================================================ */
+  function renderFlow() {
+    const order = ['askedClosed', 'embedded', 'askedOpen', 'cited'];
+    const next = order.find(k => !S.flow[k]);
+    $$('#flow .fs').forEach(el => {
+      const k = el.dataset.k;
+      el.classList.toggle('done', !!S.flow[k]);
+      el.classList.toggle('now', k === next && !S.flow[k]);
+    });
+  }
+
+  function renderMode() {
+    $$('.mode[data-mode]').forEach(b => {
+      const on = b.dataset.mode === S.mode;
+      b.classList.toggle('on', on);
+    });
+  }
+
+  function renderChips() {
+    $('#chips').innerHTML = PRESETS.map(p =>
+      '<button class="chip" data-q="' + esc(p.q) + '"><b>' + p.k + '</b>' + esc(p.q) + '</button>'
+    ).join('');
+  }
+
+  function metaLine(a) {
+    const src = a.source === 'refuse'
+      ? '检索未命中 · 没有发给模型'
+      : a.source === 'extract'
+        ? '检索命中 · 直接引用原文（模型没答好时的兜底）'
+        : (a.source === 'local' ? '本地 ' + MODEL + ' 真实推理' : '离线演示话术（没连上 Ollama）');
+    const tok = a.tokens ? ' · ' + a.tokens + ' tokens' : '';
+    return '<div class="meta">' + src + ' · ' + (a.ms / 1000).toFixed(2) + ' s' + tok + '</div>';
+  }
+
+  function citesHTML(a) {
+    if (!a.hits || !a.hits.length) return '';
+    return '<div class="cites">' + a.hits.map(h =>
+      '<div class="cite">' +
+        '<div class="h"><b>第 ' + h.chunk.page + ' 页</b><span>' + esc(h.chunk.head) + '</span>' +
+        '<span class="sc">相关度 ' + pct(h.score) + '</span></div>' +
+        '<div class="t">' + esc(h.chunk.text) + '</div>' +
+        '<button class="lk" data-page="' + h.chunk.page + '" data-from="' + h.chunk.from + '" data-to="' + h.chunk.to + '">看原文 →</button>' +
+      '</div>'
+    ).join('') + '</div>';
+  }
+
+  function answerHTML(a, mode, pending) {
+    const cls = mode === 'open' ? 'open' : 'closed';
+    if (!a) {
+      return '<div class="answer ' + cls + '"><span class="badge">' +
+        (mode === 'open' ? '开卷 · 检索中' : '闭卷 · 生成中') +
+        '</span><div class="txt"><span class="ph">…</span></div></div>';
+    }
+    let badge, body = '';
+    if (mode === 'open') {
+      badge = a.source === 'refuse'
+        ? '开卷 · 检索没命中'
+        : '开卷 · 用了 ' + a.hits.length + ' 段资料';
+      body += '<div class="txt">' + esc(a.text) + '</div>';
+      body += citesHTML(a);
+      if (!a.hits.length && a.top && a.top.length) {
+        body += '<div class="miss">检索最高相关度 ' + pct(a.top[0].score) + '，低于阈值 ' + pct(THRESHOLD) +
+          ' —— 判定“手册里没有”，这句话根本没发给模型。</div>';
+      }
+    } else {
+      badge = '闭卷 · 没有资料';
+      body += '<div class="txt">' + esc(a.text) + '</div>';
+      body += '<div class="nocite">⚠ 这句话没有出处 —— 它听起来完全可信，但你无法核对。这就是“编”。</div>';
+    }
+    body += metaLine(a);
+    return '<div class="answer ' + cls + '"><span class="badge">' + badge + '</span>' + body + '</div>';
+  }
+
+  function renderStream() {
+    const st = $('#stream');
+    if (!S.turns.length) {
+      st.innerHTML =
+        '<div class="empty">' +
+          '<div class="big">先别挂资料，问一次。</div>' +
+          '<div class="sm">它会给你一个很像样的答案 —— 但你看不到任何一条出处。<br>然后上传《课程手册》，把同一个问题再问一遍。</div>' +
+        '</div>';
+      return;
+    }
+    st.innerHTML = S.turns.map(t => {
+      let body;
+      if (t.mode === 'compare') {
+        body = '<div class="compare">' + answerHTML(t.closed, 'closed') + answerHTML(t.open, 'open') + '</div>';
+      } else {
+        body = answerHTML(t[t.mode], t.mode);
+      }
+      const tag = t.mode === 'compare' ? '同屏对比' : (t.mode === 'open' ? '开卷' : '闭卷');
+      return '<article class="turn">' +
+        '<div class="ask"><span class="qmark">问</span><span class="qtext">' + esc(t.q) + '</span>' +
+        '<span class="t">' + tag + '</span></div>' + body + '</article>';
+    }).join('') + (S.climaxShown ? verdictHTML() : '');
+    st.scrollTop = st.scrollHeight;
+  }
+
+  function verdictHTML() {
+    return '<article class="verdict">' +
+      '<div class="vk">对比成立</div>' +
+      '<div class="vq">“同一个模型、同一个问题。唯一的区别，是我给了它资料。”</div>' +
+      '<div class="va">所以 AI 应用的核心竞争力，往往不在模型，在数据和检索质量。</div>' +
+    '</article>';
+  }
+
+  function renderFile() {
+    const f = $('#fileCard');
+    if (S.kb === 'empty') {
+      const needFirst = !S.flow.askedClosed;
+      f.innerHTML =
+        '<div class="row1"><span class="pdf">PDF</span>《课程手册》.pdf</div>' +
+        '<div class="meta">文字版 · <b>' + HB.pages.length + '</b> 页 · 约 ' + CHARCOUNT + ' 字 · 未嵌入</div>' +
+        (needFirst ? '<div class="warnline">建议先闭卷问一次，再上传 —— 顺序反了，对比就不成立。</div>' : '') +
+        '<button id="embedBtn">上传并嵌入知识库</button>';
+      $('#embedBtn').addEventListener('click', embed);
+    } else if (S.kb === 'embedding') {
+      f.innerHTML =
+        '<div class="row1"><span class="pdf">PDF</span>《课程手册》.pdf</div>' +
+        '<div class="meta">正在切块、算向量…</div>' +
+        '<div class="pbar"><i id="embedBar"></i></div>' +
+        '<div class="steps" id="embedSteps"></div>';
+    } else {
+      f.innerHTML =
+        '<div class="row1"><span class="pdf">PDF</span>《课程手册》.pdf</div>' +
+        '<div class="meta">文字版 · ' + HB.pages.length + ' 页 · 切成 <b>' + CHUNKS.length + '</b> 段 · <b>' + VOCAB + '</b> 维</div>' +
+        '<div class="kb-done"><span class="dot"></span>已嵌入并挂载 · 开卷可用</div>';
+    }
+  }
+
+  function chunkScore(i) {
+    if (!S.last || !S.last.top) return null;
+    const hit = S.last.top.find(x => x.chunk.i === i);
+    return hit ? hit.score : null;
+  }
+
+  function renderChunksTab() {
+    let h = '<div class="hintline">一份手册被切成 ' + CHUNKS.length + ' 段，每段都带页码 —— 回答才能标出处。' +
+      (S.kb === 'ready' ? '' : '（先点上方「上传并嵌入知识库」）') + '</div>';
+    if (S.kb === 'empty') {
+      return h + '<div class="hintline" style="color:#c3ccd8">还没有切块。</div>';
+    }
+    return h + CHUNKS.map(c => {
+      const sc = chunkScore(c.i);
+      const top = sc != null && sc >= THRESHOLD;
+      return '<div class="ck-item' + (top ? ' top' : '') + '">' +
+        '<div class="h"><b>第' + c.page + '页</b><span>' + esc(c.head) + '</span>' +
+        '<span class="sc">' + (sc != null ? pct(sc) : c.len + ' 字') + '</span></div>' +
+        '<div class="t">' + esc(c.text) + '</div></div>';
+    }).join('');
+  }
+
+  function renderRetrieveTab() {
+    if (!S.last) {
+      return '<div class="hintline">还没有提问。<br>闭卷时不检索；开卷时先检索，再把命中的段落拼进提示词。</div>';
+    }
+    const L = S.last;
+    let h = '';
+    h += '<div class="hintline">问题：<b style="color:#16202c">' + esc(L.q) + '</b></div>';
+
+    if (L.mode === 'closed') {
+      h += '<div class="miss">闭卷：跳过检索，只把问题发过去 —— 模型只能凭记忆答。</div>';
+    } else {
+      const rw = L.ret;
+      h += '<div class="hintline">改写：' + esc(rw.rw.add || '（问题本身已经够清楚）') + '</div>';
+      h += '<div class="hintline">把问题变成向量，和 ' + CHUNKS.length + ' 段资料比“谁更近”：</div>';
+      h += rw.top.map(t => {
+        const pass = t.score >= THRESHOLD;
+        return '<div class="rr' + (pass ? ' pass' : '') + '">' +
+          '<span class="nm">第' + t.chunk.page + '页</span>' +
+          '<span class="track"><i style="width:' + Math.min(100, Math.round(t.score * 200)) + '%"></i></span>' +
+          '<span class="v">' + pct(t.score) + (pass ? ' ✓' : ' ✗') + '</span></div>';
+      }).join('');
+      h += '<div class="thresh"><span>阈值 ' + pct(THRESHOLD) + '</span><span class="line"></span><span>' +
+        (rw.hits.length ? '命中 ' + rw.hits.length + ' 段' : '全部低于阈值') + '</span></div>';
+      if (rw.hits.length) {
+        h += '<div class="lbl">拼进提示词的资料</div>';
+        h += '<pre class="prompt">' + esc(
+          rw.hits.map(x => '[第' + x.chunk.page + '页] ' + x.chunk.text.replace(/\n/g, ' ')).join('\n')) + '</pre>';
+      } else {
+        h += '<div class="miss" style="margin-top:8px">没有一段超过阈值 —— 直接返回「资料里没有相关信息」，' +
+          '根本不发给模型。RAG 的第一道闸是检索。</div>';
+      }
+    }
+    if (L.source !== 'refuse') {
+      h += '<div class="lbl">发给模型的完整消息</div>';
+      h += '<pre class="prompt">' + esc(L.prompt || buildPrompt(L.mode, L.q, L.ret).text) + '</pre>';
+    }
+    h += '<div class="note"><b>开卷比闭卷多两样东西：</b>① 检索到的那几段资料；② 一句「只照资料回答」和一个例子。' +
+      '这两样加起来，才叫「把资料给它」。<br>' +
+      '检索是真的在算：每段资料先变成一串数字（向量），问题的向量再和它比夹角。' +
+      '教学版用「字词向量 + 同义词改写」；AnythingLLM / Dify 换成神经网络向量模型，原理一样：把文字变成数字，再比谁更近。</div>';
+    return h;
+  }
+
+  function renderSourceTab() {
+    return '<div class="hintline">这就是被嵌进去的文档原文，页码与引用一一对应。</div>' +
+      HB.pages.map(pg => {
+        const hl = S.hi && S.hi.page === pg.n ? S.hi : null;
+        return '<section class="pg">' +
+          '<div class="ph"><b>第 ' + pg.n + ' 页</b><span>' + esc(pg.head) + '</span></div>' +
+          pg.lines.map((t, i) => {
+            const on = hl && i >= hl.from && i <= hl.to;
+            return '<p' + (on ? ' class="hl"' : '') + '>' + esc(t) + '</p>';
+          }).join('') +
+        '</section>';
+      }).join('');
+  }
+
+  function renderTab() {
+    $$('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === S.tab));
+    const body = $('#tabBody');
+    let html = '';
+    if (S.tab === 'chunks') html = renderChunksTab();
+    else if (S.tab === 'retrieve') html = renderRetrieveTab();
+    else html = renderSourceTab();
+    body.innerHTML = html;
+    if (S.tab === 'source' && S.hi) {
+      requestAnimationFrame(() => {
+        const el = body.querySelector('.pg p.hl');
+        if (el) el.scrollIntoView({ block: 'center' });
+      });
+    }
+  }
+
+  function renderAll() {
+    renderFlow(); renderMode(); renderStream(); renderFile(); renderTab();
+  }
+
+  /* ============================================================
+     7. 动作
+     ============================================================ */
+  function markFlow(k) {
+    if (S.flow[k]) return;
+    S.flow[k] = true;
+    renderFlow();
+    if (!S.climaxShown && ['askedClosed', 'embedded', 'askedOpen', 'cited'].every(x => S.flow[x])) {
+      S.climaxShown = true;
+      renderStream();
+    }
+  }
+
+  function setBusy(b) {
+    S.busy = b;
+    $('#askBtn').disabled = b;
+    $('#q').disabled = b;
+  }
+
+  async function answer(mode, q) {
+    const t0 = performance.now();
+    const ret = mode === 'open' ? retrieve(q) : null;
+
+    // 检索没命中就到此为止：RAG 的第一道闸是检索，检不到就不该让模型开口
+    if (mode === 'open' && ret && !ret.hits.length) {
+      const refused = {
+        text: '资料里没有相关信息。', ms: Math.max(1, Math.round(performance.now() - t0)),
+        tokens: 0, source: 'refuse', hits: [], top: ret.top, prompt: ''
+      };
+      S.last = { mode, q, ret, prompt: '', hits: [], top: ret.top, source: 'refuse' };
+      return refused;
+    }
+
+    let out = null, source = 'offline';
+
+    if (server === 'ok') {
+      try {
+        out = await callModel(mode, q, ret);
+        source = 'local';
+        if (mode === 'open') {
+          for (let i = 0; i < 2 && !answerOk(out.text, q); i++) {
+            const again = await callModel(mode, q, ret, 0.6);
+            if (answerOk(again.text, q)) { out = again; break; }
+            out = again;
+          }
+          if (!answerOk(out.text, q)) {
+            out = { text: extractiveAnswer(ret), tokens: out.tokens, prompt: out.prompt };
+            source = 'extract';
+          }
+        }
+      } catch (e) {
+        out = null;
+      }
+    }
+    if (!out) {
+      await sleep(260);
+      out = { text: offlineAnswer(mode, q, ret), tokens: 0, prompt: buildPrompt(mode, q, ret).text };
+    }
+
+    const res = {
+      text: tidy(out.text, q),
+      ms: Math.round(performance.now() - t0),
+      tokens: out.tokens || 0,
+      source: source,
+      hits: ret ? ret.hits : [],
+      top: ret ? ret.top : [],
+      prompt: out.prompt || buildPrompt(mode, q, ret).text
+    };
+    S.last = { mode, q, ret, prompt: res.prompt, hits: res.hits, top: res.top, source: source };
+    return res;
+  }
+
+  async function ask(q, mode) {
+    q = String(q || '').trim();
+    if (!q || S.busy) return;
+    if (mode === 'open' && S.kb !== 'ready') {
+      toast('还没有资料 —— 先点右边的「上传并嵌入知识库」');
+      return;
+    }
+    if (mode === 'compare' && S.kb !== 'ready') {
+      toast('对比需要先有资料 —— 先上传嵌入');
+      return;
+    }
+    setBusy(true);
+    const turn = { q, mode, closed: null, open: null };
+    S.turns.push(turn);
+    renderStream();
+
+    try {
+      if (mode === 'compare') {
+        const [c, o] = await Promise.all([answer('closed', q), answer('open', q)]);
+        turn.closed = c; turn.open = o;
+      } else {
+        turn[mode] = await answer(mode, q);
+      }
+    } finally {
+      setBusy(false);
+      renderStream();
+      renderTab();
+      if (mode === 'closed') markFlow('askedClosed');
+      if (mode === 'open' || mode === 'compare') markFlow('askedOpen');
+    }
+  }
+
+  function embed() {
+    if (S.kb !== 'empty') return;
+    S.kb = 'embedding';
+    renderFile();
+
+    const steps = [
+      ['读取文件', '《课程手册》.pdf'],
+      ['提取文字', HB.pages.length + ' 页 · ' + CHARCOUNT + ' 字'],
+      ['切块', CHUNKS.length + ' 段（每段 ≤ ' + MAXCH + ' 字）'],
+      ['计算向量', CHUNKS.length + ' × ' + VOCAB + ' 维'],
+      ['写入索引', '索引就绪']
+    ];
+    const box = $('#embedSteps');
+    box.innerHTML = steps.map((s, i) =>
+      '<div class="s" data-i="' + i + '"><span class="ck">○</span><span class="nm">' + s[0] + '</span>' +
+      '<span class="d">' + esc(s[1]) + '</span></div>').join('');
+
+    let i = 0;
+    (function tick() {
+      const rows = box.querySelectorAll('.s');
+      if (i > 0) {
+        rows[i - 1].classList.remove('run');
+        rows[i - 1].classList.add('done');
+        rows[i - 1].querySelector('.ck').textContent = '✓';
+      }
+      const bar = $('#embedBar');
+      if (bar) bar.style.width = Math.round((i / steps.length) * 100) + '%';
+      if (i >= steps.length) {
+        if (bar) bar.style.width = '100%';
+        setTimeout(() => {
+          S.kb = 'ready';
+          S.mode = 'open';
+          renderFile(); renderMode(); renderTab();
+          markFlow('embedded');
+          toast('知识库已挂载 ✓ 现在把同一个问题再问一次');
+        }, 380);
+        return;
+      }
+      rows[i].classList.add('run');
+      rows[i].querySelector('.ck').textContent = '◐';
+      i++;
+      setTimeout(tick, 230 + Math.random() * 170);
+    })();
+  }
+
+  function showSource(page, from, to) {
+    S.hi = { page: +page, from: +from, to: +to };
+    S.tab = 'source';
+    renderTab();
+    markFlow('cited');
+  }
+
+  function setMode(mode) {
+    if (mode === 'open' && S.kb !== 'ready') {
+      toast('还没有资料 —— 先点右边的「上传并嵌入知识库」');
+      return;
+    }
+    S.mode = mode;
+    renderMode();
+    $('#q').focus();
+  }
+
+  function reset() {
+    S.kb = 'empty'; S.mode = 'closed'; S.turns = []; S.last = null; S.hi = null;
+    S.tab = 'chunks'; S.busy = false;
+    S.flow = { askedClosed: false, embedded: false, askedOpen: false, cited: false };
+    S.climaxShown = false;
+    setBusy(false);
+    renderAll();
+  }
+
+  /* ============================================================
+     8. 事件
+     ============================================================ */
+  $('#composer').addEventListener('submit', e => {
+    e.preventDefault();
+    const q = $('#q').value;
+    $('#q').value = '';
+    ask(q, S.mode);
+  });
+
+  $('#chips').addEventListener('click', e => {
+    const b = e.target.closest('.chip');
+    if (b) ask(b.dataset.q, S.mode);
+  });
+
+  $$('.mode[data-mode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+  $('#compareBtn').addEventListener('click', () => ask($('#q').value.trim() || PRESETS[0].q, 'compare'));
+
+  $('#stream').addEventListener('click', e => {
+    const b = e.target.closest('.lk');
+    if (b) showSource(b.dataset.page, b.dataset.from, b.dataset.to);
+  });
+
+  $$('.tabs button').forEach(b => b.addEventListener('click', () => {
+    S.tab = b.dataset.tab;
+    $('#tabBody').scrollTop = 0;
+    renderTab();
+  }));
+
+  $('#statusPill').addEventListener('click', () => { probe(); toast('重新检测 Ollama…'); });
+  $('#modelSel').addEventListener('change', e => { MODEL = e.target.value; paintStatus(); });
+  $('#resetBtn').addEventListener('click', reset);
+
+  /* ============================================================
+     9. 启动
+     ============================================================ */
+  renderChips();
+  renderAll();
+  probe();
+
+  // 直接进入"已嵌入"状态：?kb=1（讲最后一页对比时用，省掉等待）
+  if (new URLSearchParams(location.search).get('kb') === '1') {
+    S.kb = 'ready';
+    S.mode = 'open';
+    S.flow.embedded = true;
+    renderAll();
+  }
+})();
+</script>
+</body>
+</html>

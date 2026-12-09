@@ -1,0 +1,88 @@
+{
+  "version": "3.0",
+  "division": [
+    {
+      "who": "语音",
+      "line": "只负责转写"
+    },
+    {
+      "who": "SKILL",
+      "line": "管“怎么做”"
+    },
+    {
+      "who": "Function Calling",
+      "line": "管“怎么表达调用”"
+    },
+    {
+      "who": "MCP / CLI",
+      "line": "管“怎么接和执行”"
+    },
+    {
+      "who": "守门",
+      "line": "管“能不能发”"
+    }
+  ],
+  "stages": [
+    {
+      "key": "voice",
+      "name": "语音",
+      "role": "只负责转写",
+      "owner": "ASR"
+    },
+    {
+      "key": "recap",
+      "name": "复述",
+      "role": "先对齐再往下",
+      "owner": "Agent"
+    },
+    {
+      "key": "slots",
+      "name": "槽位",
+      "role": "抽参数、查缺口",
+      "owner": "Agent"
+    },
+    {
+      "key": "intent",
+      "name": "意图",
+      "role": "认这件事要办什么",
+      "owner": "Agent"
+    },
+    {
+      "key": "skill",
+      "name": "SKILL",
+      "role": "选流程",
+      "owner": "skills.json"
+    },
+    {
+      "key": "fc",
+      "name": "Function Calling",
+      "role": "只说调什么、传什么",
+      "owner": "functions.json"
+    },
+    {
+      "key": "channel",
+      "name": "MCP / CLI",
+      "role": "执行与权限",
+      "owner": "mcp.json / cli.json"
+    },
+    {
+      "key": "facts",
+      "name": "事实",
+      "role": "工具返回，不生成",
+      "owner": "工具"
+    },
+    {
+      "key": "answer",
+      "name": "答复",
+      "role": "组织语言",
+      "owner": "Agent + 模型"
+    },
+    {
+      "key": "gate",
+      "name": "守门",
+      "role": "引用 / 复算 / 支撑",
+      "owner": "guard.json"
+    }
+  ],
+  "note": "与 AI学生服务台-绿色版/config 同源：链路十段、五个分工。"
+}

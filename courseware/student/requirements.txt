@@ -1,0 +1,7 @@
+numpy
+soundfile
+sounddevice
+pywhispercpp
+onnxruntime
+tokenizers
+pypdf

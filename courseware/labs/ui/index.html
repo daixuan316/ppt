@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>班级 AI 助教 · 语音问答</title>
+<style>
+  :root{
+    --paper:#fbfbfd; --ink:#0e1319; --muted:#5c6878; --line:#e4e8ee;
+    --accent:#ff5a1f; --blue:#2f6df6; --green:#0f8a4a; --red:#c0341a;
+    --dark:#0d1220;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font:15px/1.65 "Microsoft YaHei","PingFang SC","Segoe UI",system-ui,sans-serif;
+    display:flex; flex-direction:column;
+  }
+
+  /* ---------- 顶栏 ---------- */
+  header{
+    background:var(--dark); color:#eef3fb; padding:12px 22px;
+    display:flex; align-items:center; gap:14px; flex:none;
+  }
+  header .dot{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+  header h1{font-size:16px;margin:0;font-weight:800;letter-spacing:.02em}
+  header .sub{font-size:12px;color:#8fa0b6}
+  header .right{margin-left:auto;display:flex;align-items:center;gap:16px;font-size:12.5px;color:#a9b6c9}
+  #status{
+    display:inline-flex;align-items:center;gap:7px;
+    background:rgba(255,255,255,.08);border-radius:999px;padding:4px 12px;font-weight:700;
+  }
+  #status .pulse{width:7px;height:7px;border-radius:50%;background:#7d8ea6}
+  #status.rec .pulse{background:#ff5a1f;animation:blink .9s infinite}
+  #status.think .pulse{background:#f5b301;animation:blink .9s infinite}
+  #status.speak .pulse{background:#2f6df6;animation:blink .9s infinite}
+  @keyframes blink{50%{opacity:.25}}
+
+  /* ---------- 聊天区 ---------- */
+  #chat{flex:1;overflow-y:auto;padding:22px 0 10px}
+  .wrap{max-width:840px;margin:0 auto;padding:0 20px}
+  .row{display:flex;margin:12px 0;gap:10px}
+  .row.me{justify-content:flex-end}
+  .bubble{
+    max-width:78%;border-radius:14px;padding:11px 15px;font-size:15.5px;line-height:1.65;
+    word-break:break-word;white-space:pre-wrap;
+  }
+  .me .bubble{background:var(--ink);color:#fff;border-bottom-right-radius:4px}
+  .bot .bubble{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px;
+               box-shadow:0 2px 10px rgba(15,23,42,.05)}
+  .meta{font-size:11.5px;color:#96a1b0;margin-top:5px}
+  .ev{
+    margin-top:9px;padding:7px 11px;background:#f7f9fc;border-left:3px solid var(--blue);
+    border-radius:0 8px 8px 0;font-size:13.5px;color:#46536a;
+  }
+  .ev b{color:var(--blue);font-weight:700}
+  .src{margin-top:6px;font-size:12.5px;color:var(--muted)}
+  .src summary{cursor:pointer;color:#8b99aa;outline:none}
+  .src div{margin:5px 0 0 12px;color:#6b7789}
+  .sys{text-align:center;color:#96a1b0;font-size:12.5px;margin:14px 0}
+  .sys.err{color:var(--red)}
+
+  /* ---------- 底部 ---------- */
+  footer{
+    flex:none;border-top:1px solid var(--line);background:#fff;
+    padding:14px 20px 18px;
+  }
+  .bar{max-width:840px;margin:0 auto;display:flex;align-items:center;gap:12px}
+  #mic{
+    flex:none;width:64px;height:64px;border-radius:50%;border:0;cursor:pointer;
+    background:var(--accent);color:#fff;display:grid;place-items:center;
+    box-shadow:0 8px 22px rgba(255,90,31,.35); transition:.15s;
+  }
+  #mic svg{width:26px;height:26px;fill:currentColor}
+  #mic:hover{transform:translateY(-1px)}
+  #mic:disabled{background:#c9d2de;box-shadow:none;cursor:not-allowed;transform:none}
+  #mic.rec{background:#c0341a;animation:ripple 1.2s infinite}
+  @keyframes ripple{0%{box-shadow:0 0 0 0 rgba(192,52,26,.45)}100%{box-shadow:0 0 0 18px rgba(192,52,26,0)}}
+  #input{
+    flex:1;height:44px;border:1px solid var(--line);border-radius:22px;padding:0 16px;
+    font:inherit;outline:none;background:#fafbfd;
+  }
+  #input:focus{border-color:var(--blue);background:#fff}
+  #send{
+    flex:none;height:44px;padding:0 18px;border:0;border-radius:22px;
+    background:var(--ink);color:#fff;font:inherit;font-weight:700;cursor:pointer;
+  }
+  #send:disabled{background:#c9d2de;cursor:not-allowed}
+  .opts{max-width:840px;margin:9px auto 0;display:flex;align-items:center;gap:16px;
+        font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+  .opts label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;max-width:840px;margin:0 auto 10px}
+  .chip{
+    border:1px solid var(--line);background:#fff;border-radius:16px;padding:4px 12px;
+    font-size:12.5px;color:#46536a;cursor:pointer;
+  }
+  .chip:hover{border-color:var(--blue);color:var(--blue)}
+  .hint{font-size:12px;color:#96a1b0;max-width:840px;margin:0 auto;text-align:center}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="dot"></span>
+  <div>
+    <h1>班级 AI 助教 · 语音问答</h1>
+    <div class="sub">识别 → 检索班级资料 → 本地模型回答（全程离线）</div>
+  </div>
+  <div class="right">
+    <span id="status"><span class="pulse"></span><span id="statusText">准备就绪</span></span>
+    <span id="health"></span>
+  </div>
+</header>
+
+<main id="chat">
+  <div class="wrap" id="msgs">
+    <div class="sys">点下面的麦克风说一句话，或者直接打字问。回答会先给结论，再给原文依据。</div>
+  </div>
+</main>
+
+<footer>
+  <div class="chips">
+    <button class="chip">我们班星期几上人工智能课？</button>
+    <button class="chip">期末成绩怎么算？</button>
+    <button class="chip">社团什么时候活动？</button>
+    <button class="chip">食堂几点开饭？</button>
+  </div>
+  <div class="bar">
+    <button id="mic" title="点一下开始说，说完停顿 1 秒自动结束">
+      <svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V22h2v-3.1A7 7 0 0 0 19 12h-2z"/></svg>
+    </button>
+    <input id="input" placeholder="也可以直接打字提问，比如：请假要走什么流程？" autocomplete="off">
+    <button id="send">发送</button>
+  </div>
+  <div class="opts">
+    <label><input type="checkbox" id="tts" checked> 语音播报回答</label>
+    <label><input type="checkbox" id="auto"> 连续对话（说完自动再听）</label>
+    <span id="timing"></span>
+    <span style="margin-left:auto">按 <b>空格</b> 开始/结束说话</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  const $ = s => document.querySelector(s);
+  const msgs = $('#msgs');
+  const micBtn = $('#mic');
+  const input = $('#input');
+  const sendBtn = $('#send');
+  const ttsBox = $('#tts');
+
+  let state = 'idle';           // idle | recording | recognizing | answering | speaking
+  const R = {                   // 录音相关
+    ctx: null, stream: null, src: null, node: null,
+    chunks: [], recording: false, voiced: false, lastVoice: 0, startedAt: 0
+  };
+  let zhVoice = null;
+
+  /* ---------------- 状态机 ---------------- */
+  const LABEL = {
+    idle: '准备就绪', recording: '正在听你说话…', recognizing: '正在识别…',
+    answering: '正在查资料…', speaking: '正在回答…'
+  };
+  function setState(s) {
+    state = s;
+    const st = $('#status');
+    st.className = s === 'recording' ? 'rec' : (s === 'speaking' ? 'speak' : (s === 'idle' ? '' : 'think'));
+    $('#statusText').textContent = LABEL[s] || s;
+    micBtn.classList.toggle('rec', s === 'recording');
+    micBtn.disabled = !(s === 'idle' || s === 'recording');
+    sendBtn.disabled = !(s === 'idle');
+    input.disabled = !(s === 'idle');
+  }
+
+  /* ---------------- 消息渲染 ---------------- */
+  function scroll() { const c = $('#chat'); c.scrollTop = c.scrollHeight; }
+
+  function addUser(text, ms) {
+    const row = document.createElement('div');
+    row.className = 'row me';
+    row.innerHTML = `<div><div class="bubble"></div>
+      <div class="meta" style="text-align:right">${ms ? '识别 ' + (ms / 1000).toFixed(1) + 's' : '手动输入'}</div></div>`;
+    row.querySelector('.bubble').textContent = text;
+    msgs.appendChild(row); scroll();
+  }
+
+  function addBot(data) {
+    const row = document.createElement('div');
+    row.className = 'row bot';
+    const b = document.createElement('div');
+
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    bubble.textContent = data.answer;
+    b.appendChild(bubble);
+
+    if (data.evidence) {
+      const ev = document.createElement('div');
+      ev.className = 'ev';
+      ev.innerHTML = '<b>依据</b> ' + escapeHtml(data.evidence);
+      b.appendChild(ev);
+    }
+
+    if (data.sources && data.sources.length) {
+      const d = document.createElement('details');
+      d.className = 'src';
+      d.innerHTML = `<summary>检索到 ${data.sources.length} 段资料</summary>` +
+        data.sources.map(s => `<div>[${s.source} #${s.idx}] 相似度 ${s.score} — ${escapeHtml(s.text)}…</div>`).join('');
+      b.appendChild(d);
+    }
+
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    meta.textContent = `检索 + 生成 ${(data.ms / 1000).toFixed(1)}s`;
+    b.appendChild(meta);
+
+    row.appendChild(b);
+    msgs.appendChild(row); scroll();
+  }
+
+  function addSys(text, err) {
+    const d = document.createElement('div');
+    d.className = 'sys' + (err ? ' err' : '');
+    d.textContent = text;
+    msgs.appendChild(d); scroll();
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  }
+
+  /* ---------------- 语音合成 ---------------- */
+  function pickVoice() {
+    if (!('speechSynthesis' in window)) return;
+    const vs = speechSynthesis.getVoices() || [];
+    zhVoice = vs.find(v => /zh-CN|Chinese|Huihui|Xiaoxiao|Yaoyao/i.test(v.lang + ' ' + v.name)) || null;
+  }
+  if ('speechSynthesis' in window) {
+    pickVoice();
+    speechSynthesis.onvoiceschanged = pickVoice;
+  }
+
+  function speak(text) {
+    if (!ttsBox.checked || !('speechSynthesis' in window) || !text) { finishTurn(); return; }
+    const vs = speechSynthesis.getVoices() || [];
+    if (!vs.length) { finishTurn(); return; }        // 系统没有语音，直接跳过，别卡在"回答中"
+    try {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      if (zhVoice) u.voice = zhVoice;
+      u.lang = (zhVoice && zhVoice.lang) || 'zh-CN';
+      u.rate = 1.05;
+      u.onend = finishTurn;
+      u.onerror = finishTurn;
+      setState('speaking');
+      speechSynthesis.speak(u);
+      // 看门狗：个别浏览器不触发 onend，别让界面永久锁在"正在回答"
+      clearTimeout(speak._wd);
+      speak._wd = setTimeout(finishTurn, Math.min(30000, 3000 + text.length * 300));
+    } catch (e) { finishTurn(); }
+  }
+
+  // 一轮问答结束：回到待机；开了"连续对话"就自动再听
+  function finishTurn() {
+    setState('idle');
+    if ($('#auto').checked) setTimeout(() => { if (state === 'idle') startRec(); }, 400);
+  }
+
+  /* ---------------- 录音 ---------------- */
+  async function startRec() {
+    if (state !== 'idle') return;
+    try {
+      speechSynthesis && speechSynthesis.cancel();
+      R.stream = await navigator.mediaDevices.getUserMedia({
+        audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+      });
+    } catch (e) {
+      addSys('无法使用麦克风：' + e.message + '（也可以直接打字提问）', true);
+      return;
+    }
+    R.ctx = new (window.AudioContext || window.webkitAudioContext)();
+    R.src = R.ctx.createMediaStreamSource(R.stream);
+    R.node = R.ctx.createScriptProcessor(4096, 1, 1);
+    R.chunks = []; R.voiced = false; R.lastVoice = 0;
+    R.startedAt = performance.now();
+
+    R.node.onaudioprocess = ev => {
+      const d = ev.inputBuffer.getChannelData(0);
+      R.chunks.push(new Float32Array(d));
+      let sum = 0;
+      for (let i = 0; i < d.length; i++) sum += d[i] * d[i];
+      const rms = Math.sqrt(sum / d.length);
+      const now = performance.now();
+      if (rms > 0.015) { R.voiced = true; R.lastVoice = now; }
+      if (!R.recording) return;
+      if (R.voiced && now - R.lastVoice > 1100) stopRec();   // 说完停顿 1.1 秒 → 自动结束
+      else if (now - R.startedAt > 15000) stopRec();         // 单次上限 15 秒
+    };
+
+    R.src.connect(R.node);
+    R.node.connect(R.ctx.destination);
+    R.recording = true;
+    setState('recording');
+  }
+
+  function stopRec() {
+    if (!R.recording) return;
+    R.recording = false;
+    const sr = R.ctx ? R.ctx.sampleRate : 48000;
+    try { R.node.disconnect(); R.src.disconnect(); } catch (e) {}
+    try { R.stream.getTracks().forEach(t => t.stop()); } catch (e) {}
+    const blob = encodeWav(R.chunks, sr);
+    try { R.ctx.close(); } catch (e) {}
+    if (!R.voiced) { setState('idle'); addSys('没听到声音，再试一次？'); return; }
+    handleAudio(blob);
+  }
+
+  function encodeWav(chunks, sr) {
+    let len = 0;
+    chunks.forEach(c => len += c.length);
+    const buf = new ArrayBuffer(44 + len * 2);
+    const v = new DataView(buf);
+    const wr = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+    wr(0, 'RIFF'); v.setUint32(4, 36 + len * 2, true); wr(8, 'WAVE');
+    wr(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+    wr(36, 'data'); v.setUint32(40, len * 2, true);
+    let o = 44;
+    for (const c of chunks) {
+      for (let i = 0; i < c.length; i++) {
+        const s = Math.max(-1, Math.min(1, c[i]));
+        v.setInt16(o, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+        o += 2;
+      }
+    }
+    return new Blob([buf], { type: 'audio/wav' });
+  }
+
+  /* ---------------- 一问一答 ---------------- */
+  async function handleAudio(blob) {
+    setState('recognizing');
+    let j;
+    try {
+      const r = await fetch('/api/asr', { method: 'POST', headers: { 'Content-Type': 'audio/wav' }, body: blob });
+      j = await r.json();
+      if (!r.ok || j.error) { addSys(j.error || '识别失败', true); finishTurn(); return; }
+    } catch (e) { addSys('识别请求失败：' + e.message, true); finishTurn(); return; }
+
+    const q = (j.text || '').trim();
+    if (!q) { addSys('没听清，再说一次？'); finishTurn(); return; }
+    addUser(q, j.ms);
+    await ask(q);
+  }
+
+  async function ask(question) {
+    setState('answering');
+    try {
+      const r = await fetch('/api/ask', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question })
+      });
+      const j = await r.json();
+      if (!r.ok || j.error) { addSys(j.error || '回答失败', true); finishTurn(); return; }
+      addBot(j);
+      $('#timing').textContent = `本次 ${(j.ms / 1000).toFixed(1)}s`;
+      speak(j.answer);
+    } catch (e) { addSys('请求失败：' + e.message, true); finishTurn(); }
+  }
+
+  /* ---------------- 交互 ---------------- */
+  micBtn.onclick = () => {
+    if (state === 'recording') stopRec();
+    else if (state === 'idle') startRec();
+    else if (state === 'speaking') { speechSynthesis.cancel(); finishTurn(); }
+  };
+
+  sendBtn.onclick = async () => {
+    const q = input.value.trim();
+    if (!q || state !== 'idle') return;
+    input.value = '';
+    addUser(q, 0);
+    await ask(q);
+  };
+
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') sendBtn.click(); });
+
+  document.addEventListener('keydown', e => {
+    if (e.code === 'Space' && document.activeElement !== input) { e.preventDefault(); micBtn.click(); }
+  });
+
+  document.querySelectorAll('.chip').forEach(c => {
+    c.onclick = async () => {
+      if (state !== 'idle') return;
+      addUser(c.textContent, 0);
+      await ask(c.textContent);
+    };
+  });
+
+  /* ---------------- 健康检查 ---------------- */
+  fetch('/api/health').then(r => r.json()).then(j => {
+    $('#health').textContent = `${j.chunks} 块资料 · ${j.model}`;
+  }).catch(() => {});
+
+  setState('idle');
+
+  // 允许用 ?ask=问题 直接带一个提问进来（课堂预置 / 截图用）
+  const preset = new URLSearchParams(location.search).get('ask');
+  if (preset) {
+    addUser(preset, 0);
+    ask(preset);
+  }
+})();
+</script>
+</body>
+</html>

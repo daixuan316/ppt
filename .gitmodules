@@ -1,0 +1,9 @@
+[submodule "courseware/vendor/whisper.cpp"]
+	path = courseware/vendor/whisper.cpp
+	url = https://github.com/ggml-org/whisper.cpp
+[submodule "courseware/vendor/micrograd"]
+	path = courseware/vendor/micrograd
+	url = https://github.com/karpathy/micrograd
+[submodule "courseware/vendor/playground"]
+	path = courseware/vendor/playground
+	url = https://github.com/tensorflow/playground

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>班级 AI 助教 · 使用手册</title>
+<style>
+  :root{--ink:#0e1319;--muted:#5c6878;--line:#e4e8ee;--accent:#ff5a1f;--blue:#2f6df6;--paper:#fbfbfd}
+  *{box-sizing:border-box}
+  body{margin:0;padding:34px 22px 60px;background:var(--paper);color:var(--ink);
+       font:15px/1.75 "Microsoft YaHei","PingFang SC","Segoe UI",sans-serif}
+  .wrap{max-width:760px;margin:0 auto}
+  h1{font-size:26px;margin:0 0 4px}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:26px}
+  h2{font-size:17px;margin:30px 0 10px;padding-left:9px;border-left:3px solid var(--accent)}
+  h3{font-size:14.5px;margin:16px 0 6px}
+  p,li{font-size:14.5px}
+  ol,ul{padding-left:22px}
+  li{margin:5px 0}
+  code{background:#f1f4f9;border-radius:4px;padding:1px 6px;
+       font-family:Consolas,monospace;font-size:13px;color:#b3261e}
+  pre{background:#0e1420;color:#e8eef7;border-radius:10px;padding:12px 15px;
+      font:12.5px/1.65 Consolas,monospace;overflow-x:auto}
+  .box{border:1px solid var(--line);border-radius:10px;padding:13px 16px;background:#fff;margin:12px 0}
+  .tip{border-left:3px solid var(--blue);background:#f7f9fc;border-radius:0 8px 8px 0;
+       padding:10px 14px;margin:12px 0;font-size:14px}
+  .warn{border-left:3px solid var(--accent);background:#fff8f4;border-radius:0 8px 8px 0;
+        padding:10px 14px;margin:12px 0;font-size:14px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+  th{text-align:left;border-bottom:1.5px solid var(--ink);padding:6px 8px;font-size:12.5px;color:var(--muted)}
+  td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}
+  .step{display:flex;gap:12px;margin:14px 0}
+  .step .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;
+           display:grid;place-items:center;font-size:13px;font-weight:700}
+  @media print{body{padding:12mm} h2{break-after:avoid} .box{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>班级 AI 助教 · 使用手册</h1>
+<div class="sub">语音提问 → 查班级资料 → 本地模型回答。全程离线，不联网也能用。</div>
+
+<h2>一、安装（只做一次）</h2>
+
+<div class="step"><div class="n">1</div><div>
+  <b>双击 <code>安装.bat</code></b>，按提示等它跑完。<br>
+  第一次会弹出黑窗口，最后显示 <b>“全部完成！”</b> 就好了。
+</div></div>
+
+<div class="step"><div class="n">2</div><div>
+  <b>如果提示找不到 Python</b>：去 python.org 装 <b>Python 3.12</b>，
+  安装第一屏一定要勾选 <b>“Add python.exe to PATH”</b>，装完重新双击 <code>安装.bat</code>。
+</div></div>
+
+<div class="step"><div class="n">3</div><div>
+  <b>如果提示找不到 Ollama</b>：去 ollama.com/download 下载安装（免费，约 700MB），
+  装完重新双击 <code>安装.bat</code>。
+</div></div>
+
+<div class="warn">
+  <b>安装过程不下载任何东西</b>：依赖在 <code>wheels\</code> 里，模型在 <code>models\</code> 里，全程离线。
+  所以安装很快，通常 1–2 分钟。
+</div>
+
+<h2>二、启动</h2>
+
+<p>双击桌面上的 <b>「班级AI助教」</b> 图标（或目录里的 <code>启动.bat</code>）。</p>
+<p>等 10 秒左右，浏览器会自动打开一个页面：<code>http://127.0.0.1:8770/</code></p>
+
+<div class="tip">
+  会有一个最小化的黑窗口叫 <b>AI-Assistant-Service</b>，那是服务在运行，<b>不要关</b>。
+  用完了直接关掉它就行。
+</div>
+
+<h2>三、怎么用</h2>
+
+<h3>语音提问</h3>
+<ol>
+  <li>点页面底部橙色的<b>麦克风按钮</b></li>
+  <li>对着麦克风说一句话，例如“我们班星期几上人工智能课？”</li>
+  <li><b>说完停顿一下</b>（约 1 秒），它会自动结束录音</li>
+  <li>等 1–2 秒，答案就出来了</li>
+</ol>
+
+<p>回答下方还有两样东西：</p>
+<ul>
+  <li><b>依据</b>：资料里的原话，用来核对它有没有瞎说</li>
+  <li><b>检索到 3 段资料</b>：点开能看到它到底翻到了哪几段</li>
+</ul>
+
+<h3>打字提问</h3>
+<p>麦克风不方便时，直接在底部输入框打字，回车即可。</p>
+
+<h3>快速试试</h3>
+<p>页面底部有四个现成问题按钮，点一下就能问：</p>
+<ul>
+  <li>我们班星期几上人工智能课？</li>
+  <li>期末成绩怎么算？</li>
+  <li>社团什么时候活动？</li>
+  <li>食堂几点开饭？（这个它应该答不上来——见下一节）</li>
+</ul>
+
+<h2>四、它为什么会“答不上来”</h2>
+
+<p>它只读你给它的资料（<code>rag\docs\</code> 里的文件）。资料里没写的，它会说“资料里没有相关说明”。</p>
+
+<p><b>这不是坏了，这正是它和普通聊天机器人的区别</b>：普通模型会一本正经地编，这个不会。</p>
+
+<div class="tip">
+  课上可以故意问一个资料里没有的（比如“食堂几点开饭”“明天天气”），
+  看它怎么老实承认不知道——这是最值得看的一幕。
+</div>
+
+<h2>五、换成我们班自己的资料</h2>
+
+<ol>
+  <li>把 <code>.md</code> / <code>.txt</code> / <code>.pdf</code> 放进 <code>rag\docs\</code></li>
+  <li>在目录里按住 Shift + 右键，选“在此处打开 PowerShell”</li>
+  <li>运行：<code>python labs\voice_rag.py --ingest rag\docs</code></li>
+  <li>重新启动，它就只认新资料了</li>
+</ol>
+
+<div class="warn">
+  扫描版 PDF（整页是图片）提不出文字，那种要用 OCR 先转一遍。
+  一般的 Word 导出 PDF 都没问题。
+</div>
+
+<h2>六、常见问题</h2>
+
+<table>
+  <tr><th style="width:38%">现象</th><th>怎么办</th></tr>
+  <tr><td>浏览器打开是“无法访问”</td><td>服务还没起来，等 20 秒刷新一次；或看那个黑窗口有没有报错</td></tr>
+  <tr><td>点麦克风没反应</td><td>浏览器第一次会问“允许使用麦克风”，点<b>允许</b>；地址栏左边的图标里也能改</td></tr>
+  <tr><td>录了但没识别出来</td><td>离麦克风近一点，说完停 1 秒；环境太吵也会影响</td></tr>
+  <tr><td>回答很慢</td><td>第一次启动要加载模型，第一句通常慢；后面会快</td></tr>
+  <tr><td>回答“资料里没有”</td><td>资料里确实没写；或问题太笼统，换个说法再问</td></tr>
+  <tr><td>双击安装没反应</td><td>右键 安装.bat → 以管理员身份运行；还不行就跑 <code>诊断.bat</code></td></tr>
+</table>
+
+<h2>七、还是不行？</h2>
+
+<p>双击 <b><code>诊断.bat</code></b>，它会在目录里生成 <code>诊断报告.txt</code> 并自动打开。
+把这个文件发给老师，能看出是 Python、Ollama 还是模型的问题。</p>
+
+<h2>八、这个包里有什么</h2>
+
+<table>
+  <tr><th style="width:32%">目录 / 文件</th><th>说明</th></tr>
+  <tr><td><code>安装.bat</code> / <code>启动.bat</code> / <code>诊断.bat</code></td><td>三个入口，双击就行</td></tr>
+  <tr><td><code>labs\</code></td><td>程序本体（语音识别、检索、网页服务）</td></tr>
+  <tr><td><code>models\</code></td><td>模型文件：语音识别 142MB、向量 95MB、大模型 610MB</td></tr>
+  <tr><td><code>wheels\</code></td><td>离线依赖，安装时用</td></tr>
+  <tr><td><code>rag\docs\</code></td><td><b>你的资料放这里</b></td></tr>
+</table>
+
+<div class="tip">
+  全部跑在你自己的电脑上，不联网、不上传任何数据。
+  语音和问题都只在本机处理。
+</div>
+
+</div>
+</body>
+</html>

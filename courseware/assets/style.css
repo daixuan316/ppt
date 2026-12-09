@@ -1,0 +1,278 @@
+/* ============================================================
+   课件主题 · 16:9 固定舞台（1280×720）
+   设计目标：投影清晰 / 打印可读 / 无外部字体依赖
+   ============================================================ */
+
+:root{
+  --paper:#fbfbfd;
+  --ink:#0e1319;
+  --muted:#5c6878;
+  --line:#e4e8ee;
+  --accent:#ff5a1f;
+  --accent-2:#2f6df6;
+  --gold:#f5b301;
+  --dark:#0d1220;
+  --dark-2:#141b2b;
+}
+
+*{box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{height:100%}
+body{
+  margin:0; background:#070a10; color:var(--ink);
+  font-family:"Microsoft YaHei","PingFang SC","Segoe UI",system-ui,-apple-system,sans-serif;
+  overflow:hidden;
+}
+
+/* ---------- 舞台 ---------- */
+#stage{
+  position:absolute; top:50%; left:50%;
+  width:1280px; height:720px;
+  background:var(--paper);
+  box-shadow:0 30px 90px rgba(0,0,0,.55);
+  overflow:hidden;
+  transform-origin:center center;
+  transform:translate(-50%,-50%);
+}
+
+/* ---------- 幻灯片通用 ---------- */
+.slide{
+  position:absolute; inset:0; padding:64px 76px 58px;
+  display:none; flex-direction:column;
+  background:var(--paper);
+}
+.slide.active{display:flex}
+
+.slide::after{ /* 页码 */
+  content:attr(data-no);
+  position:absolute; right:34px; bottom:22px;
+  font-size:13px; color:#b3bdc9; font-variant-numeric:tabular-nums;
+}
+.slide.dark{background:radial-gradient(120% 90% at 12% 0%,#1b2436 0%,var(--dark) 55%,#080c14 100%); color:#eef3fb}
+.slide.dark::after{color:rgba(255,255,255,.32)}
+
+.kicker{
+  font-size:14px; font-weight:800; letter-spacing:.2em;
+  color:var(--accent); text-transform:uppercase; margin-bottom:16px;
+}
+.dark .kicker{color:#ff8a5c}
+
+h1{font-size:62px; line-height:1.08; letter-spacing:-.02em; margin:0; font-weight:800}
+h2{font-size:40px; line-height:1.18; letter-spacing:-.01em; margin:0 0 8px; font-weight:800}
+h3{font-size:20px; margin:0 0 6px; font-weight:700}
+
+.lead{font-size:22px; line-height:1.65; color:var(--muted); margin:14px 0 0; max-width:60ch}
+.dark .lead{color:#a9b6c9}
+
+.spacer{flex:1}
+.rule{height:4px;width:64px;background:var(--accent);border-radius:2px;margin:20px 0 26px}
+
+/* ---------- 封面 ---------- */
+.cover{justify-content:center}
+.cover .lesson-chip{
+  display:inline-flex;align-items:center;gap:10px;
+  border:1px solid rgba(255,255,255,.24); border-radius:999px;
+  padding:7px 16px; font-size:14px; color:#cfdae8; width:max-content; margin-bottom:26px;
+}
+.cover .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.cover h1{font-size:74px; max-width:16ch}
+.sub{font-size:22px;line-height:1.6;color:#a9b6c9;margin-top:20px;max-width:56ch;font-weight:400}
+.cover .sub{margin-top:22px;font-size:23px}
+.cover .meta-row{
+  margin-top:44px;display:flex;gap:44px;font-size:14px;color:#8fa0b6;
+  border-top:1px solid rgba(255,255,255,.12);padding-top:20px;
+}
+.cover .meta-row b{display:block;color:#eef3fb;font-size:17px;font-weight:700;margin-bottom:2px}
+
+/* ---------- 列表 ---------- */
+ul.bullets{list-style:none;padding:0;margin:6px 0 0}
+ul.bullets li{
+  position:relative;padding-left:30px;margin:17px 0;
+  font-size:24px;line-height:1.5;
+}
+ul.bullets li::before{
+  content:"";position:absolute;left:2px;top:12px;
+  width:9px;height:9px;border-radius:2px;background:var(--accent);
+}
+ul.bullets li b{color:var(--ink)}
+ul.bullets.small li{font-size:20px;margin:11px 0}
+.dark ul.bullets li{color:#dfe7f2}
+.dark ul.bullets li b{color:#fff}
+
+/* ---------- 双栏 ---------- */
+.split{flex:1;display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:start;min-height:0;margin-top:10px}
+.split.dense{grid-template-columns:1fr 1fr}
+.pane{min-width:0}
+.visual{
+  background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:20px;display:flex;align-items:center;justify-content:center;min-height:0;
+}
+.dark .visual{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.14)}
+
+/* ---------- 卡片 ---------- */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+.card{
+  border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:#fff;
+  display:flex;flex-direction:column;gap:6px;
+}
+.card .top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.card .name{font-size:19px;font-weight:800}
+.card .star{font-size:13px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.card .desc{font-size:14.5px;color:var(--muted);line-height:1.55}
+.card .tagline{font-size:12.5px;color:var(--accent-2);font-weight:700}
+
+/* ---------- 步骤 ---------- */
+.steps{display:flex;flex-direction:column;gap:13px;margin-top:6px}
+.step{display:flex;gap:15px;align-items:flex-start}
+.step .n{
+  flex:none;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;
+  display:grid;place-items:center;font-size:15px;font-weight:800;
+}
+.step .body{font-size:20px;line-height:1.45;padding-top:3px}
+.step .body small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.steps.tight .step .body{font-size:17.5px}
+.steps.tight{gap:10px}
+.steps.tight .step .n{width:26px;height:26px;font-size:13px}
+
+/* ---------- 代码 ---------- */
+pre.code{
+  background:#0e1420;color:#e8eef7;border-radius:14px;padding:20px 22px;margin:0;
+  font:15px/1.7 Consolas,"Courier New",monospace;overflow:auto;
+  border:1px solid #1d283c;
+}
+.slide > pre.code{flex:1}
+pre.code.sm{font-size:13.5px;line-height:1.65;padding:16px 18px}
+pre.code .c{color:#7d8ea6}
+pre.code .k{color:#ffb86b}
+pre.code .s{color:#9ede73}
+pre.code .f{color:#7cc4ff}
+code.inline{
+  background:#eef1f6;border-radius:4px;padding:1px 6px;
+  font-family:Consolas,monospace;font-size:.88em;color:#c0341a;
+}
+.dark code.inline{background:rgba(255,255,255,.1);color:#ffb08a}
+
+/* ---------- 实验区 ---------- */
+.lab{flex:1;display:grid;grid-template-columns:1fr 330px;gap:24px;min-height:0;margin-top:6px}
+.lab-frame{
+  border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;min-height:0;
+  box-shadow:0 10px 30px rgba(15,23,42,.08);
+}
+.lab-frame iframe{width:100%;height:100%;border:0;display:block}
+.lab-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.lab-side .tip{
+  font-size:14.5px;color:var(--muted);line-height:1.6;
+  border-left:3px solid var(--accent);padding-left:12px;
+}
+
+/* ---------- 表格 ---------- */
+table.cmp{width:100%;border-collapse:collapse;font-size:19px;margin-top:4px}
+table.cmp th{
+  text-align:left;font-size:13px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);border-bottom:2px solid var(--ink);padding:8px 12px;
+}
+table.cmp td{padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+table.cmp td:first-child{font-weight:700;white-space:nowrap}
+table.cmp .bad{color:#c0341a;font-weight:700}
+table.cmp .good{color:#0f8a4a;font-weight:700}
+.lab-link{
+  align-self:flex-start;margin-top:20px;display:inline-flex;align-items:center;gap:8px;
+  border:1.5px solid var(--accent);border-radius:999px;padding:9px 18px;
+  color:var(--accent);font-size:15px;font-weight:800;text-decoration:none;
+  transition:.15s;
+}
+.lab-link:hover{background:var(--accent);color:#fff}
+
+/* ---------- 引语 / 大数字 ---------- */
+.quote{flex:1;display:flex;flex-direction:column;justify-content:center}
+.quote .q{font-size:52px;line-height:1.3;font-weight:800;letter-spacing:-.02em;max-width:24ch}
+.quote .by{margin-top:26px;font-size:16px;color:#8fa0b6;letter-spacing:.06em}
+.bignum{font-size:118px;font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--accent)}
+
+/* ---------- 章节页 / 结束页 ---------- */
+.sec .bignum{font-size:104px;margin:8px 0 6px}
+.sec h1{font-size:66px;line-height:1.1}
+.sec .kicker{margin-bottom:4px}
+.sec .sub{margin-top:18px}
+.sec ul.bullets{margin-top:26px}
+
+/* ---------- HUD ---------- */
+.hud{
+  position:fixed;top:0;left:0;right:0;height:44px;z-index:40;
+  display:flex;align-items:center;gap:16px;padding:0 18px;
+  font-size:12.5px;color:#8b99aa;background:rgba(7,10,16,.92);
+  border-bottom:1px solid rgba(255,255,255,.06);
+  backdrop-filter:blur(8px);
+}
+.hud .lesson{
+  font-weight:800;color:#fff;background:var(--accent);border-radius:5px;
+  padding:2px 9px;font-size:12px;letter-spacing:.04em;
+}
+.hud .lesson.two{background:var(--accent-2)}
+.hud .timer{
+  font-variant-numeric:tabular-nums;font-weight:800;color:#e8eef7;
+  background:rgba(255,255,255,.08);padding:3px 10px;border-radius:6px;cursor:pointer;user-select:none;
+}
+.hud .timer.warn{background:#7a1d0d;color:#ffb9a3}
+.hud .timer.idle{color:#7d8ea6}
+.hud .title-now{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#c6d2e0}
+.hud .counter{font-variant-numeric:tabular-nums}
+.hud .hint{color:#5d6b7d}
+#progress{position:fixed;left:0;bottom:0;height:3px;background:var(--accent);z-index:41;transition:width .25s ease}
+
+/* ---------- 演讲者备注 ---------- */
+#notes{
+  position:fixed;right:0;top:44px;bottom:0;width:420px;z-index:39;
+  background:#0b111b;border-left:1px solid rgba(255,255,255,.08);
+  color:#c6d2e0;padding:26px 26px 40px;overflow:auto;display:none;
+  font-size:14.5px;line-height:1.85;
+}
+#notes.open{display:block}
+#notes h4{margin:0 0 4px;font-size:12px;letter-spacing:.18em;color:var(--accent);text-transform:uppercase}
+#notes .nt{font-size:13px;color:#8698ae;margin-bottom:16px}
+#notes p{margin:0 0 12px}
+#notes .time{display:inline-block;background:rgba(255,255,255,.08);border-radius:4px;padding:1px 7px;font-size:12px;color:#9fb0c4;margin-bottom:14px}
+
+/* ---------- 总览 ---------- */
+#overview{
+  position:fixed;inset:44px 0 0;background:rgba(5,8,14,.97);z-index:45;
+  padding:34px 40px 60px;overflow:auto;display:none;
+}
+#overview.open{display:block}
+#overview h3{color:#eef3fb;font-size:15px;letter-spacing:.1em;margin:0 0 14px}
+#overview .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+#overview .item{
+  background:#121a28;border:1px solid #202c40;border-radius:10px;padding:12px;
+  color:#c6d2e0;font-size:13px;line-height:1.45;cursor:pointer;
+}
+#overview .item:hover{border-color:var(--accent)}
+#overview .item .no{color:var(--accent);font-weight:800;font-size:11px;letter-spacing:.1em}
+#overview .item .ls{color:#6d7e92;font-size:11px}
+#overview .sep{grid-column:1/-1;color:#5d6b7d;font-size:11px;letter-spacing:.18em;margin:10px 0 2px}
+
+/* ---------- 帮助 ---------- */
+#help{
+  position:fixed;left:18px;bottom:16px;z-index:42;color:#4c5a6c;font-size:12px;
+  display:flex;gap:14px;pointer-events:none;
+}
+#help kbd{
+  background:rgba(255,255,255,.08);border-radius:3px;padding:1px 5px;color:#93a3b7;
+  font-family:Consolas,monospace;font-size:11px;
+}
+
+/* ---------- 打印：一页一张 1280×720 ---------- */
+@media print{
+  @page{size:338.7mm 190.5mm;margin:0}
+  html,body{overflow:visible;background:#fff}
+  .hud,#progress,#notes,#overview,#help{display:none!important}
+  #stage{
+    position:static;margin:0;transform:none!important;
+    width:1280px;height:auto;box-shadow:none;
+  }
+  .slide{
+    display:flex!important;position:relative;inset:auto;
+    width:1280px;height:720px;page-break-after:always;break-after:page;
+    animation:none;
+  }
+  .lab-link{display:none} /* 导出 PDF 时按钮没意义，去掉 */
+  .slide:last-child{page-break-after:auto}
+}

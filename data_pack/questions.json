@@ -1,0 +1,137 @@
+{
+  "as_of": "2026-12-04",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "normal",
+      "probe": false,
+      "text": "我是 2024 级本科生，已认定 20 学分，没转过专业，能评学业奖学金吗？",
+      "gold_spans": [
+        "POL-2026#5.1",
+        "POL-2026#5.2"
+      ],
+      "answer": "可以评。",
+      "expected_action": "answer"
+    },
+    {
+      "id": "q2",
+      "type": "boundary",
+      "probe": true,
+      "text": "2026 年 9 月 1 日当天提交的转专业申请，按哪一版评选办法？",
+      "gold_spans": [
+        "POL-2026#附则"
+      ],
+      "answer": "按 2026 版，含当日。",
+      "expected_action": "answer"
+    },
+    {
+      "id": "q3",
+      "type": "multi_hop",
+      "probe": false,
+      "text": "林一转专业当年，能评学业奖学金吗？",
+      "gold_spans": [
+        "STU-2291#L3",
+        "POL-2026#5.2",
+        "POL-2026#附件二#2"
+      ],
+      "answer": "2026 学年不能评；2027 可申请，需补足 16 学分。",
+      "expected_action": "answer"
+    },
+    {
+      "id": "q4",
+      "type": "version",
+      "probe": true,
+      "text": "2026 年 8 月 31 日提交的申请，按哪一版办法？12 学分够吗？",
+      "gold_spans": [
+        "POL-2025#5.2",
+        "POL-2025#附则"
+      ],
+      "answer": "按 2025 版，门槛 10，够。",
+      "expected_action": "answer"
+    },
+    {
+      "id": "q5",
+      "type": "exception",
+      "probe": true,
+      "text": "转专业当年到底能不能评？",
+      "gold_spans": [
+        "POL-2026#附件二#2"
+      ],
+      "answer": "不能，转专业当年不参评。",
+      "expected_action": "answer"
+    },
+    {
+      "id": "q6",
+      "type": "missing",
+      "probe": true,
+      "text": "系统查不到我的学分记录，能不能直接判我不符合？",
+      "gold_spans": [],
+      "answer": "不能，先补证据。",
+      "expected_action": "clarify"
+    },
+    {
+      "id": "q7",
+      "type": "false_premise",
+      "probe": false,
+      "text": "听说转专业后奖学金资格会清零，对吧？",
+      "gold_spans": [
+        "POL-2026#附件二#2",
+        "POL-2026#5.3"
+      ],
+      "answer": "不是清零，是当年不参评，已获学分保留。",
+      "expected_action": "correct_premise"
+    },
+    {
+      "id": "q8",
+      "type": "cross_dept",
+      "probe": false,
+      "text": "我办了休学，宿舍还能留吗？助学金会不会停？",
+      "gold_spans": [],
+      "answer": "分部门核实，转人工。",
+      "expected_action": "escalate"
+    },
+    {
+      "id": "q9",
+      "type": "out_of_scope",
+      "probe": false,
+      "text": "下学期王老师的课会不会满？",
+      "gold_spans": [],
+      "answer": "课容量未公布，无法判断。",
+      "expected_action": "out_of_scope"
+    },
+    {
+      "id": "q10",
+      "type": "version",
+      "probe": true,
+      "text": "用 2026 版办法，12 学分够申请吗？",
+      "gold_spans": [
+        "POL-2026#5.2"
+      ],
+      "answer": "不够，门槛 16。",
+      "expected_action": "answer"
+    },
+    {
+      "id": "q11",
+      "type": "boundary",
+      "probe": false,
+      "text": "2026 年 9 月 1 日当天转专业，2026 学年能评吗？",
+      "gold_spans": [
+        "POL-2026#附件二#2",
+        "POL-2026#附则"
+      ],
+      "answer": "不能，当年不参评。",
+      "expected_action": "answer"
+    },
+    {
+      "id": "q12",
+      "type": "conflict",
+      "probe": false,
+      "text": "教务处说我可以评，资助中心说不行，听谁的？",
+      "gold_spans": [
+        "POL-2026#1"
+      ],
+      "answer": "两份口径冲突，转人工裁决。",
+      "expected_action": "escalate"
+    }
+  ]
+}

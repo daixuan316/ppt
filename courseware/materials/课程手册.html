@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 素养课程手册 · 可打印（文字版 PDF）</title>
+<style>
+  :root{
+    --ink:#0e1319; --muted:#5c6878; --line:#dfe4ea; --accent:#ff5a1f; --blue:#2f6df6;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#e9ecf2;color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Segoe UI",system-ui,sans-serif}
+
+  /* ---------- 屏幕上的工具条（打印时隐藏） ---------- */
+  .bar{
+    position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;
+    padding:10px 18px;background:#0d1220;color:#e8eef7;font-size:13px;flex-wrap:wrap;
+  }
+  .bar b{font-size:14px}
+  .bar .grow{flex:1}
+  .bar button{
+    font:inherit;font-size:13px;font-weight:700;border:0;border-radius:7px;
+    padding:7px 14px;background:var(--accent);color:#fff;cursor:pointer;
+  }
+  .bar .hint{color:#9fb0c4;font-size:12px}
+  .bar .hint s{color:#ffb08a;text-decoration:none;font-weight:700}
+
+  /* ---------- 纸页 ---------- */
+  #doc{padding:26px 12px 60px;display:flex;flex-direction:column;align-items:center;gap:22px}
+  .page{
+    width:210mm;min-height:297mm;background:#fff;padding:22mm 20mm 18mm;
+    box-shadow:0 10px 30px rgba(15,23,42,.16);
+    display:flex;flex-direction:column;position:relative;
+  }
+  .page .top{
+    display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+    border-bottom:1.5px solid var(--ink);padding-bottom:8px;margin-bottom:16px;
+    font-size:11px;color:var(--muted);letter-spacing:.04em;
+  }
+  .page .top b{color:var(--ink);font-size:12px}
+  .page h2{font-size:21px;margin:2px 0 14px;letter-spacing:-.01em}
+  .page p{margin:0 0 11px;font-size:14.5px;line-height:1.85;text-align:justify}
+  .page .lead{font-size:13px;color:var(--muted);margin-bottom:18px}
+  .page .foot{
+    margin-top:auto;padding-top:10px;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;font-size:11px;color:var(--muted);
+    font-variant-numeric:tabular-nums;
+  }
+  .page.cover{justify-content:center;padding-left:24mm}
+  .page.cover h1{font-size:40px;line-height:1.2;margin:0 0 10px;letter-spacing:-.02em}
+  .page.cover .st{font-size:17px;color:var(--muted);margin-bottom:36px}
+  .page.cover .org{font-size:14px;color:var(--ink);font-weight:700}
+  .page.cover .rule{width:58px;height:4px;background:var(--accent);border-radius:2px;margin:0 0 26px}
+  .page.cover .note{
+    margin-top:44px;padding-top:14px;border-top:1px solid var(--line);
+    font-size:12.5px;color:var(--muted);line-height:1.8;max-width:120mm;
+  }
+
+  /* ---------- 打印：一页 A4 一张，页脚即页码 ---------- */
+  @media print{
+    @page{size:A4;margin:0}
+    html,body{background:#fff}
+    .bar{display:none}
+    #doc{padding:0;gap:0}
+    .page{
+      width:210mm;height:297mm;min-height:0;margin:0;box-shadow:none;
+      page-break-after:always;break-after:page;
+    }
+    .page:last-child{page-break-after:auto}
+  }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <b>《AI 素养课程手册》</b>
+  <span class="hint">共 8 页 · 文字版（不是扫描件）</span>
+  <span class="grow"></span>
+  <span class="hint">打印时选 <s>另存为 PDF</s> · 纸张 A4 · 边距「无」· 勾选「背景图形」</span>
+  <button onclick="window.print()">打印 / 另存为 PDF</button>
+</div>
+
+<div id="doc"></div>
+
+<script src="handbook.js"></script>
+<script>
+(function () {
+  var hb = window.HANDBOOK;
+  if (!hb) { document.getElementById('doc').innerHTML = '<p style="padding:40px">缺少 handbook.js</p>'; return; }
+
+  document.title = hb.title + ' · 可打印';
+
+  var html = hb.pages.map(function (pg) {
+    var cover = pg.n === 1;
+    var body = pg.lines.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('');
+    if (cover) {
+      return '<section class="page cover">' +
+        '<h1>' + esc(hb.title) + '</h1>' +
+        '<div class="st">' + esc(hb.subtitle) + '</div>' +
+        '<div class="rule"></div>' +
+        '<div class="org">' + esc(hb.org) + '</div>' +
+        '<div class="note">这本手册是课程的一部分：课上要问它、考试要看它、做项目要引用它。<br>' +
+        '第 3 页写着上课时间，第 7 页写着成绩怎么算 —— 找不到答案时先翻目录想一想，再问人。</div>' +
+        '<div class="foot"><span>' + esc(hb.title) + '</span><span>第 ' + pg.n + ' 页</span></div>' +
+        '</section>';
+    }
+    return '<section class="page">' +
+      '<div class="top"><b>' + esc(hb.title) + '</b><span>' + esc(hb.subtitle) + '</span></div>' +
+      '<h2>' + esc(pg.head) + '</h2>' + body +
+      '<div class="foot"><span>' + esc(hb.org) + '</span><span>第 ' + pg.n + ' 页</span></div>' +
+      '</section>';
+  }).join('');
+
+  document.getElementById('doc').innerHTML = html;
+
+  function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+})();
+</script>
+</body>
+</html>

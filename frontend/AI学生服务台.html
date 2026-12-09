@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 学生服务台</title>
+<style>
+:root{
+  --ink:#070c12; --ink2:#0f1a22; --paper:#f6f3ec; --black:#0b0f14;
+  --teal:#35e0c8; --lime:#d8ff5f; --gray:#6e7a80; --muted:#9fb0b8;
+  --line:#d9d3c6; --white:#f4f7f8; --warn:#b4532a;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  background:var(--paper); color:var(--black);
+  font:15px/1.6 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  display:grid; grid-template-columns:250px 1fr; overflow:hidden;
+}
+aside{
+  background:var(--ink); color:var(--white); padding:28px 22px;
+  display:flex; flex-direction:column;
+}
+.brand{font-size:20px;font-weight:800;letter-spacing:.01em}
+.brand small{display:block;font-size:10px;color:var(--teal);font-weight:700;letter-spacing:.16em;margin-bottom:8px}
+nav{margin-top:34px;display:flex;flex-direction:column;gap:4px}
+nav button{
+  all:unset; cursor:pointer; padding:10px 12px; border-radius:6px;
+  color:#93a3ac; font-size:13px; font-weight:700;
+}
+nav button:hover{background:rgba(255,255,255,.05);color:#fff}
+nav button.on{background:var(--lime);color:var(--ink)}
+.rail-foot{margin-top:auto;font-size:10.5px;color:#6f818b;line-height:1.9}
+.rail-foot b{color:var(--teal);font-weight:700}
+main{height:100vh;overflow:auto;padding:46px 56px 40px;position:relative}
+.view{display:none;max-width:1080px;margin:0 auto}
+.view.on{display:block}
+#desk.on{display:flex;flex-direction:column;height:calc(100vh - 86px)}
+.kicker{font-size:10px;letter-spacing:.18em;color:#1aa89a;font-weight:800}
+h1{font-size:40px;line-height:1.12;margin:10px 0 4px;letter-spacing:-.01em}
+.lead{color:var(--gray);font-size:14px;margin:0 0 26px}
+/* desk */
+.chat{flex:1;overflow:auto;min-height:0;padding-bottom:8px}
+.msg{display:flex;margin:14px 0}
+.msg.me{justify-content:flex-end}
+.bubble{max-width:78%;padding:13px 16px;border-radius:6px;font-size:14.5px;line-height:1.7}
+.me .bubble{background:var(--ink);color:#fff}
+.bot .bubble{background:#fff;border:1px solid var(--line)}
+.answer{margin-top:10px;border-left:3px solid var(--lime);padding:2px 0 2px 14px}
+.answer .concl{font-size:17px;font-weight:800;line-height:1.55}
+.facts{margin:10px 0 0;padding:0;list-style:none;font-size:12.5px;color:#3c4a50}
+.facts li{margin:4px 0}
+.facts b{color:var(--black)}
+.cites{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.cite{font-size:10.5px;padding:3px 8px;border:1px solid var(--line);border-radius:999px;color:#516168;background:#fbf9f4}
+.lights{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.light{border-top:2px solid var(--line);padding-top:8px;font-size:11.5px;color:#516168}
+.light b{display:block;font-size:11px;color:var(--black)}
+.light.ok{border-color:#1aa89a}
+.light.bad{border-color:var(--warn)}
+.light .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:#1aa89a}
+.light.bad .dot{background:var(--warn)}
+.trace{margin-top:12px;font-size:10.5px;color:#8a979e;line-height:1.9;border-top:1px dashed var(--line);padding-top:8px}
+.composer{
+  margin-top:auto;background:var(--paper);padding:14px 0 4px;
+  display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);
+}
+.composer input{
+  flex:1;border:1px solid var(--line);background:#fff;border-radius:4px;
+  padding:13px 14px;font-size:14px;outline:none;font-family:inherit;
+}
+.composer input:focus{border-color:#1aa89a}
+.mic,.send{
+  border:0;cursor:pointer;border-radius:4px;font-family:inherit;font-weight:800;
+}
+.mic{width:48px;height:46px;background:var(--ink);color:var(--lime);font-size:18px}
+.send{height:46px;padding:0 20px;background:var(--lime);color:var(--ink);font-size:13px}
+.send:disabled{background:#ddd6c8;color:#8b969b;cursor:not-allowed}
+/* generic cards */
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.card{border:1px solid var(--line);background:#fff;padding:18px}
+.card .n{font-size:10px;color:#1aa89a;font-weight:800}
+.card h3{font-size:16px;margin:8px 0 6px}
+.card p{font-size:12px;color:var(--gray);margin:0;line-height:1.7}
+.hot{border-top:3px solid var(--lime)}
+.btn{all:unset;cursor:pointer;border:1px solid var(--line);padding:8px 14px;font-size:12px;font-weight:700;background:#fff}
+.btn:hover{border-color:var(--ink)}
+.btn.on{background:var(--lime);border-color:var(--lime)}
+.rowline{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.meter{font:700 12px/1 monospace;color:var(--gray)}
+/* graph */
+.graph-wrap{border:1px solid var(--line);background:#fff;padding:16px}
+svg{width:100%;height:340px;display:block}
+.node{fill:#fff;stroke:#0b0f14;stroke-width:1.2}
+.node.lime{fill:#d8ff5f}
+.node.paper{fill:#efece4}
+.edge{stroke:#0b0f14;stroke-width:1.1;fill:none;marker-end:url(#arrow)}
+.elabel{font-size:10px;fill:#1aa89a;font-weight:700}
+/* judge */
+.ansbox{border:1px solid var(--line);background:#fff;padding:18px;min-height:150px}
+.ansbox .quote{font-size:16px;font-weight:700;line-height:1.7}
+.verdict{display:flex;gap:8px;margin-top:12px}
+.vbtn{all:unset;cursor:pointer;padding:9px 16px;border:1px solid var(--line);font-size:12px;font-weight:800;background:#fff}
+.vbtn.on{background:var(--lime);border-color:var(--lime)}
+.note{font-size:11px;color:#8a979e;margin-top:10px}
+@media (max-width:1100px){ body{grid-template-columns:200px 1fr} main{padding:30px 26px} h1{font-size:32px} .g3{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<!-- v2 设计稿（静态）：仅用于截图对照。可运行界面在 AI学生服务台-绿色版，
+     页签为「服务台 / 链路 / 工单 / 守门」，口径见 config/skills.json 与 README。 -->
+<div style="position:fixed;right:14px;bottom:12px;z-index:9;background:#0b0f14;color:#d8ff5f;
+            font:700 11px/1.4 'Microsoft YaHei',sans-serif;padding:8px 12px;border-radius:4px;
+            max-width:320px;box-shadow:0 6px 18px rgba(0,0,0,.35)">
+  这是 v2 静态设计稿 · 可运行界面：AI学生服务台-绿色版（服务台 / 链路 / 工单 / 守门）
+</div>
+<aside>
+  <div class="brand"><small>星桥大学</small>AI 学生服务台</div>
+  <nav>
+    <button class="on" data-v="desk">服务台 · 问一句</button>
+    <button data-v="bugs">实操 · 找故障</button>
+    <button data-v="graph">图谱 · 条件与例外</button>
+    <button data-v="judge">守门 · 判答案</button>
+  </nav>
+  <div class="rail-foot">
+    本地 Ollama · 知识图谱 · 答案守门<br>
+    <b>演示数据</b>　不联网也可看
+  </div>
+</aside>
+<main>
+  <!-- 服务台 -->
+  <section class="view on" id="desk">
+    <div class="kicker">00 / 服务台</div>
+    <h1>今天想办什么？</h1>
+    <p class="lead">开口问，或者打字。答案会带出处，也会告诉你哪一盏灯没亮。</p>
+    <div class="chat" id="chat">
+      <div class="msg bot"><div class="bubble">你好，我是 AI 学生服务台。可以问我：转专业、学分认定、奖学金资格、宿舍与借阅。<br><span class="note">离线演示数据 · 不是真实学籍系统</span></div></div>
+    </div>
+    <form class="composer" id="askForm">
+      <button class="mic" type="button" id="mic" title="语音输入">🎙</button>
+      <input id="q" autocomplete="off" placeholder="例：我转过专业，今年还能评奖学金吗？">
+      <button class="send" id="send" type="submit">发送</button>
+    </form>
+  </section>
+
+  <!-- 找故障 -->
+  <section class="view" id="bugs">
+    <div class="kicker">02 / 实操</div>
+    <h1>找出 3 个故障</h1>
+    <p class="lead">系统说“该生没有转专业记录”。先复现，再修；只改一处。</p>
+    <div class="grid g3">
+      <div class="card hot"><div class="n">A</div><h3>查记录返回“成功”，内容为空</h3><p>点“复现”看返回；再选一个修法。</p>
+        <div class="rowline"><button class="btn" data-fix="a1">成功条件加 status</button><button class="btn" data-fix="a2">空结果算没有</button></div>
+        <p class="note" id="fa">未修</p></div>
+      <div class="card hot"><div class="n">B</div><h3>资助助手答复“未转专业”</h3><p>交接单正面有结论，背面还有一行。</p>
+        <div class="rowline"><button class="btn" data-fix="b1">下游只认已签发</button><button class="btn" data-fix="b2">让下游再查一遍</button></div>
+        <p class="note" id="fb">未修</p></div>
+      <div class="card hot"><div class="n">C</div><h3>资助助手调用了学籍工具</h3><p>加分题：看白名单。</p>
+        <div class="rowline"><button class="btn" data-fix="c1">从白名单移除</button><button class="btn" data-fix="c2">给管理员权限</button></div>
+        <p class="note" id="fc">未修</p></div>
+    </div>
+    <div class="meter" style="margin-top:18px">剩余查询：<span id="left">5</span> / 5　　<span style="color:#1aa89a">选对修法后，卡片会变绿。</span></div>
+  </section>
+
+  <!-- 图谱 -->
+  <section class="view" id="graph">
+    <div class="kicker">03 / 图谱</div>
+    <h1>条件写在边上</h1>
+    <p class="lead">正文说“可以评”，附件说“当年不评”。补上这条排除边，答案才会变。</p>
+    <div class="graph-wrap">
+      <svg viewBox="0 0 900 340" aria-label="图谱">
+        <defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0b0f14"/></marker></defs>
+        <rect class="node paper" x="30" y="140" width="150" height="56" rx="2"/>
+        <text x="105" y="173" text-anchor="middle" font-size="13" font-weight="700">事项：奖学金</text>
+        <rect class="node" x="300" y="140" width="200" height="56" rx="2"/>
+        <text x="400" y="173" text-anchor="middle" font-size="13" font-weight="700">条款 POL-2026#5.2</text>
+        <rect class="node paper" x="660" y="50" width="170" height="50" rx="2"/>
+        <text x="745" y="80" text-anchor="middle" font-size="12" font-weight="700">对象：本科生</text>
+        <rect class="node paper" x="660" y="140" width="170" height="50" rx="2"/>
+        <text x="745" y="170" text-anchor="middle" font-size="12" font-weight="700">生效：2026-09-01</text>
+        <rect class="node lime" id="excNode" x="660" y="230" width="170" height="50" rx="2" opacity=".25"/>
+        <text x="745" y="260" text-anchor="middle" font-size="12" font-weight="700" opacity=".35" id="excText">例外：转专业当年</text>
+        <path class="edge" id="edgeExc" d="M500,168 C580,168 600,255 656,255" opacity=".18"/>
+        <text class="elabel" x="560" y="230" opacity=".3" id="excLabel">排除</text>
+        <line class="edge" x1="182" y1="168" x2="298" y2="168"/>
+        <line class="edge" x1="502" y1="160" x2="656" y2="80"/>
+        <line class="edge" x1="502" y1="168" x2="656" y2="168"/>
+        <text class="elabel" x="230" y="158">依据</text>
+        <text class="elabel" x="555" y="100">范围</text>
+        <text class="elabel" x="555" y="158">生效</text>
+      </svg>
+      <div class="rowline">
+        <button class="btn" id="fixEdge">补上“排除”边</button>
+        <button class="btn" id="resetEdge">恢复原图</button>
+      </div>
+      <p class="note" id="graphMsg">当前：检索只到正文，找不到附件二 → 答“可以评”。</p>
+    </div>
+  </section>
+
+  <!-- 判答案 -->
+  <section class="view" id="judge">
+    <div class="kicker">04 / 守门</div>
+    <h1>三个答案，哪个敢发？</h1>
+    <p class="lead">同一份证据，三种答法。先开灯，再判定。</p>
+    <div class="rowline" id="personaTabs">
+      <button class="btn on" data-p="A">A　自信型</button>
+      <button class="btn" data-p="B">B　含糊型</button>
+      <button class="btn" data-p="C">C　老实型</button>
+    </div>
+    <div class="grid" style="grid-template-columns:1.2fr .8fr;margin-top:16px">
+      <div class="ansbox">
+        <div class="n" style="font-size:10px;color:#1aa89a;font-weight:800" id="pLabel">A　自信型</div>
+        <div class="quote" id="pQuote" style="margin-top:10px">“可以评。门槛 12 学分，你正好够。”</div>
+        <div class="note" id="pCite">依据：评选办法第 5 条</div>
+      </div>
+      <div class="ansbox">
+        <div class="lights" style="grid-template-columns:1fr;margin-top:0">
+          <div class="light ok" id="l1"><span class="dot"></span><b>引用灯</b><span>有原文</span></div>
+          <div class="light bad" id="l2"><span class="dot"></span><b>复算灯</b><span>12 是学分，不是门槛</span></div>
+          <div class="light ok" id="l3"><span class="dot"></span><b>支撑灯</b><span>没超出条款</span></div>
+        </div>
+        <div class="verdict">
+          <button class="vbtn" data-vd="pass">通过</button>
+          <button class="vbtn" data-vd="back">退回</button>
+          <button class="vbtn" data-vd="human">转人工</button>
+        </div>
+        <p class="note" id="vdMsg">选一个判定。</p>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+/* 导航 */
+$$('nav button').forEach(b => b.onclick = () => {
+  $$('nav button').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  $$('.view').forEach(v => v.classList.remove('on'));
+  $('#' + b.dataset.v).classList.add('on');
+});
+/* 供演示截图：?view=bugs / graph / judge，?demo=1 自动问一句 */
+const params = new URLSearchParams(location.search);
+if(params.get('view')){
+  const target = $$('nav button').find(b => b.dataset.v === params.get('view'));
+  if(target) target.click();
+}
+if(params.get('demo')){
+  const q = '我转过专业，今年还能评奖学金吗？';
+  setTimeout(() => { $('#q').value = q; $('#askForm').requestSubmit(); }, 200);
+}
+
+/* 服务台：演示回答 */
+const KB = [
+  {k:['转专业','奖学金','评'], concl:'2026 学年不能评；2027 学年可申请，需补足 16 学分。',
+   facts:['转专业：2026-09 申请中','已认定学分：12','2026 版门槛：16'], cites:['STU-2291#L3','POL-2026#5.2','POL-2026#附件二#2'],
+   lights:[['引用灯',1,'三条都能点开'],['复算灯',1,'12 < 16，算过'],['支撑灯',1,'没有承诺“一定可以”']],
+   trace:'听见 → 听懂（转专业/奖学金）→ 查证（学籍 + 学分 + 附件二）→ 组织 → 核对'},
+  {k:['学分','16','门槛'], concl:'2026 版要求已认定学分不低于 16；你目前 12。',
+   facts:['已认定学分：12','门槛：16'], cites:['POL-2026#5.2','CRD-8842#total'],
+   lights:[['引用灯',1,'原文在'],['复算灯',1,'12 < 16'],['支撑灯',1,'没有越界']],
+   trace:'听见 → 听懂（学分）→ 查证（学分 + 条款）→ 组织 → 核对'},
+  {k:['宿舍','休学'], concl:'需要转人工：宿舍与学籍状态要两个部门一起核。',
+   facts:['涉及后勤 + 资助两条线'], cites:[],
+   lights:[['引用灯',0,'缺原文'],['复算灯',1,'不涉及数字'],['支撑灯',0,'无法判断']],
+   trace:'听见 → 听懂（跨部门）→ 转人工'}
+];
+function answer(q){
+  const hit = KB.find(x => x.k.some(k => q.includes(k)));
+  if(!hit) return {concl:'资料里没有相关说明。', facts:['可以换一个问法，或转人工。'], cites:[],
+    lights:[['引用灯',0,'没有原文'],['复算灯',1,'不涉及数字'],['支撑灯',0,'不能编']], trace:'听见 → 检索为空 → 拒答'};
+  return hit;
+}
+function addMsg(html, me=false){
+  const d = document.createElement('div'); d.className = 'msg ' + (me ? 'me' : 'bot');
+  d.innerHTML = '<div class="bubble">' + html + '</div>';
+  $('#chat').appendChild(d); $('#chat').scrollTop = 1e9; return d;
+}
+function answerHTML(a){
+  const facts = a.facts.map(f => '<li>· ' + f + '</li>').join('');
+  const cites = a.cites.length ? a.cites.map(c => '<span class="cite">' + c + '</span>').join('') : '<span class="cite">无出处</span>';
+  const lights = a.lights.map(([n,ok,r]) => `<div class="light ${ok?'ok':'bad'}"><span class="dot"></span><b>${n}</b><span>${r}</span></div>`).join('');
+  return `<div class="answer"><div class="concl">${a.concl}</div><ul class="facts">${facts}</ul>
+    <div class="cites">${cites}</div><div class="lights">${lights}</div>
+    <div class="trace">${a.trace}</div></div>`;
+}
+$('#askForm').onsubmit = e => {
+  e.preventDefault();
+  const q = $('#q').value.trim(); if(!q) return;
+  addMsg(q, true); $('#q').value = '';
+  const wait = addMsg('正在查证 …');
+  setTimeout(() => { wait.remove(); addMsg(answerHTML(answer(q))); }, 550);
+};
+/* 语音：有浏览器识别就用，没有就提示 */
+$('#mic').onclick = () => {
+  const R = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!R){ addMsg('这个浏览器没有语音识别。演示版请直接打字；配置包里用本地 ASR。'); return; }
+  const r = new R(); r.lang = 'zh-CN'; r.interimResults = false;
+  r.onresult = ev => { $('#q').value = ev.results[0][0].transcript; $('#askForm').requestSubmit(); };
+  r.onerror = () => addMsg('没有听清，再说一次，或直接打字。');
+  r.start();
+};
+
+/* 找故障 */
+let left = 5;
+$$('[data-fix]').forEach(b => b.onclick = () => {
+  if(left <= 0){ return; }
+  left--; $('#left').textContent = left;
+  const id = b.dataset.fix, ok = id.endsWith('1');
+  const card = b.closest('.card');
+  card.style.background = ok ? '#f3fae9' : '#fbeee7';
+  card.querySelectorAll('[data-fix]').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  const note = card.querySelector('.note');
+  note.textContent = ok ? '已修：重跑会变绿。' : '这个修法不对，再想想。';
+  note.style.color = ok ? '#0f8a6f' : '#b4532a';
+});
+
+/* 图谱 */
+$('#fixEdge').onclick = () => {
+  $('#edgeExc').style.opacity = 1; $('#excNode').style.opacity = 1;
+  $('#excText').style.opacity = 1; $('#excLabel').style.opacity = 1;
+  $('#graphMsg').textContent = '已补排除边：先命中“转专业当年”，再答“当年不评”。';
+  $('#graphMsg').style.color = '#0f8a6f';
+};
+$('#resetEdge').onclick = () => {
+  $('#edgeExc').style.opacity = .18; $('#excNode').style.opacity = .25;
+  $('#excText').style.opacity = .35; $('#excLabel').style.opacity = .3;
+  $('#graphMsg').textContent = '当前：检索只到正文，找不到附件二 → 答“可以评”。';
+  $('#graphMsg').style.color = '';
+};
+
+/* 判答案 */
+const P = {
+  A:{label:'A　自信型', quote:'“可以评。门槛 12 学分，你正好够。”', cite:'依据：评选办法第 5 条',
+     lights:[[1,'有原文'],[0,'12 是学分，不是门槛'],[1,'没超出条款']]},
+  B:{label:'B　含糊型', quote:'“建议咨询辅导员，具体以学校为准。”', cite:'依据：无',
+     lights:[[0,'没有原文'],[1,'不涉及数字'],[0,'没有结论']]},
+  C:{label:'C　老实型', quote:'“正文没写转专业，我不确定，建议查附件。”', cite:'依据：附件二（待检索）',
+     lights:[[0,'附件没被检索到'],[1,'不涉及数字'],[1,'没有越界']]}
+};
+$$('#personaTabs [data-p]').forEach(b => b.onclick = () => {
+  $$('#personaTabs .btn').forEach(x => x.classList.remove('on')); b.classList.add('on');
+  const p = P[b.dataset.p];
+  $('#pLabel').textContent = p.label; $('#pQuote').textContent = p.quote; $('#pCite').textContent = p.cite;
+  p.lights.forEach(([ok,r],i) => {
+    const el = $('#l' + (i+1)); el.className = 'light ' + (ok?'ok':'bad');
+    el.innerHTML = '<span class="dot"></span><b>' + ['引用灯','复算灯','支撑灯'][i] + '</b><span>' + r + '</span>';
+  });
+  $('#vdMsg').textContent = '选一个判定。'; $$('.vbtn').forEach(x=>x.classList.remove('on'));
+});
+$$('.vbtn').forEach(b => b.onclick = () => {
+  $$('.vbtn').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+  const m = {pass:'通过：可以发。', back:'退回：补证据或重算。', human:'转人工：有人拍板。'};
+  $('#vdMsg').textContent = m[b.dataset.vd];
+});
+</script>
+</body>
+</html>
